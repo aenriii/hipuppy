@@ -10,6 +10,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 hipuppy-core = { path = "../core" }
+hipuppy-crypto = { path = "../crypto" }
 wasm-bindgen = "0.2"
 serde_json.workspace = true
 

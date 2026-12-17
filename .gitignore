@@ -12,3 +12,9 @@ android/**/build
 android/app/src/main/jniLibs
 *.keystore
 .env
+
+# web
+web/node_modules/
+web/.svelte-kit/
+web/build/
+web/src/lib/core/generated/

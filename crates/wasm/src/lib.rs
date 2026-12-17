@@ -258,3 +258,38 @@ impl Context {
         self.0.open(kind, entity_id, sealed).map_err(err)
     }
 }
+
+/// The moderation keypair. Admins generate it in the browser and keep the
+/// seed (e.g. in a password manager); the server only gets `publicKey()`
+/// (`HIPUPPY_MODERATION_KEY`). Report evidence is sealed to it with
+/// `sealBox(key, "report", json)` and opened here, never on the server.
+#[wasm_bindgen]
+pub struct ModerationKey(hipuppy_crypto::sealed_box::BoxKeypair, String);
+
+#[wasm_bindgen]
+impl ModerationKey {
+    pub fn generate() -> ModerationKey {
+        let seed = hipuppy_crypto::Secret32::random();
+        let b = hipuppy_crypto::b64::encode(seed.as_bytes());
+        ModerationKey(hipuppy_crypto::sealed_box::BoxKeypair::from_seed(&seed), b)
+    }
+    #[wasm_bindgen(js_name = fromSeed)]
+    pub fn from_seed(seed_b64: String) -> R<ModerationKey> {
+        let raw = hipuppy_crypto::b64::decode(seed_b64.trim()).map_err(|_| JsError::new("malformed: seed"))?;
+        let seed = hipuppy_crypto::Secret32::from_slice(&raw).map_err(|_| JsError::new("malformed: seed"))?;
+        Ok(ModerationKey(hipuppy_crypto::sealed_box::BoxKeypair::from_seed(&seed), seed_b64.trim().to_owned()))
+    }
+    /// The secret seed, to save somewhere safe. Show it once.
+    pub fn seed(&self) -> String {
+        self.1.clone()
+    }
+    #[wasm_bindgen(js_name = publicKey)]
+    pub fn public_key(&self) -> String {
+        self.0.public_b64()
+    }
+    /// Opens a sealed box (base64url) and returns the plaintext bytes.
+    pub fn open(&self, purpose: String, sealed_b64: String) -> R<Vec<u8>> {
+        let raw = hipuppy_crypto::b64::decode(&sealed_b64).map_err(|_| JsError::new("malformed: sealed"))?;
+        self.0.open(&purpose, &raw).map_err(|_| JsError::new("unlock: couldn't open that"))
+    }
+}

@@ -249,7 +249,27 @@ async fn the_whole_mvp() {
     let base = srv.base.as_str();
     use reqwest::Method as M;
 
+    // --- CORS: the web app's origin may call the API; others may not ---------------
+    let http = reqwest::Client::new();
+    let pre = |origin: &'static str| {
+        http.request(M::OPTIONS, format!("{base}/auth/pow"))
+            .header("origin", origin)
+            .header("access-control-request-method", "POST")
+            .header("access-control-request-headers", "content-type")
+            .send()
+    };
+    let ok = pre("http://localhost:5173").await.unwrap();
+    assert_eq!(ok.headers().get("access-control-allow-origin").map(|v| v.to_str().unwrap()), Some("http://localhost:5173"));
+    let evil = pre("https://evil.example").await.unwrap();
+    // tower-http always answers with the one allowed origin; the browser then refuses.
+    assert_ne!(evil.headers().get("access-control-allow-origin").map(|v| v.to_str().unwrap()), Some("https://evil.example"));
+
     // --- Sign-up & sign-in -----------------------------------------------------------
+    // The TOTP-reuse check below needs sign-up and the next logins in one 30 s step.
+    let into_step = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs() % 30;
+    if into_step > 15 {
+        tokio::time::sleep(std::time::Duration::from_secs(31 - into_step)).await;
+    }
     let (jane0, _jane_recovery, jane_totp) = signup_password(base, "Jane", "jane@canary.example", "hunter2-canary-password").await;
     let jane_public = jane0.me().public();
 

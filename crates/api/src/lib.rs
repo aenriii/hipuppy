@@ -17,7 +17,9 @@ use axum::http::{HeaderValue, header};
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::timeout::TimeoutLayer;
+use tower_http::cors::CorsLayer;
 use tower_http::trace::TraceLayer;
+use axum::http::{HeaderName, Method};
 
 pub use state::AppState;
 
@@ -25,8 +27,22 @@ pub use state::AppState;
 pub const JSON_BODY_LIMIT: usize = 256 * 1024;
 
 pub fn router(state: AppState) -> Router {
-    let api = routes::router(state.clone());
-    let admin = admin::router(state.clone());
+    // The web app is the only browser origin. The API uses bearer tokens (no
+    // cookies), so it needs no credentials; the admin API uses a cookie.
+    let origin = HeaderValue::from_str(&state.config.web_origin.origin().ascii_serialization()).expect("origin is a valid header");
+    let api_cors = CorsLayer::new()
+        .allow_origin(origin.clone())
+        .allow_methods([Method::GET, Method::POST, Method::PUT, Method::DELETE])
+        .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE, HeaderName::from_static("x-blob-ticket"), HeaderName::from_static("x-delete-token")])
+        .max_age(Duration::from_secs(3600));
+    let admin_cors = CorsLayer::new()
+        .allow_origin(origin)
+        .allow_methods([Method::GET, Method::POST])
+        .allow_headers([header::CONTENT_TYPE, HeaderName::from_static("x-admin")])
+        .allow_credentials(true)
+        .max_age(Duration::from_secs(3600));
+    let api = routes::router(state.clone()).layer(api_cors);
+    let admin = admin::router(state.clone()).layer(admin_cors);
 
     Router::new()
         .nest("/v1", api)

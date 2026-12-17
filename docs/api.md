@@ -164,3 +164,20 @@ Strip EXIF/location before sealing. Blobs expire after 30 days.
 ## Error codes
 
 `bad_json, unauthorized, not_found, rate_limited, too_large, internal, bad_username, username_taken, email_taken, bad_email, bad_credentials, bad_totp, totp_reused, ceremony_expired, passkey_failed, bad_pow, age_required, terms_outdated, bad_identity, bad_recovery_key, recovery_required, wrap_required, bad_wrap, bad_opaque, no_password, no_passkeys, last_login_method, passkey_exists, already_linked, provider_disabled, provider_unavailable, bad_token, bad_oauth, self, context_exists, request_exists, not_pending, bad_tz, bad_id, bad_key, dom_only, sub_only, paused, ended, stale, duplicate, inactive, not_your_mark, proof_required, cap_reached, already_voided, sold_out, insufficient_points, not_claimed, bad_delta, bad_rule, too_many, too_long, bad_size, bad_upload, bad_category, confirm_mismatch, banned`.
+
+## Admin API (`/admin/api`)
+
+Cookie-authenticated (`hipuppy_admin`, HttpOnly, SameSite=Strict, path `/admin/api`) after an id.loveh.art sign-in. Call with `credentials: "include"` from the web origin; every POST also needs the header `x-admin: 1`.
+
+| Method & path | Notes |
+|---|---|
+| `GET /admin/api/login` | redirects to the identity provider; it comes back to `/admin/api/callback`, which sets the cookie and redirects to `<web origin>/admin` |
+| `POST /admin/api/logout` | |
+| `GET /admin/api/me` | `{sub, name, moderation_key}` (401 when signed out; 503 `admin_disabled` when not configured) |
+| `GET /admin/api/stats` | aggregate counts only |
+| `GET /admin/api/reports?status=open\|actioned\|dismissed\|any` | `[{id, reported_id, reported_username, reported_banned, category, sealed_evidence, status, created_at, resolved_at, resolved_by}]` |
+| `POST /admin/api/reports/{id}/resolve` | `{status: "actioned"\|"dismissed", ban: bool}` |
+| `POST /admin/api/accounts/{id}/ban` | `{banned: bool}` |
+| `GET /admin/api/audit` | last 500 admin actions |
+
+Evidence is opened in the admin's browser with `ModerationKey.fromSeed(seed).open("report", sealed_evidence)` (wasm core). The seed never reaches the server; `publicKey()` is what goes in `HIPUPPY_MODERATION_KEY`.

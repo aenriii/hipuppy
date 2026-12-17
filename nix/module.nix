@@ -144,6 +144,20 @@ in
       };
     };
 
+    web = {
+      enable = mkOption {
+        type = types.bool;
+        default = cfg.caddy;
+        defaultText = lib.literalExpression "config.services.hipuppy.caddy";
+        description = "Serve the web app (and /admin) on the host of webOrigin through Caddy.";
+      };
+      package = mkOption {
+        type = types.package;
+        default = self.packages.${pkgs.stdenv.hostPlatform.system}.web.overrideAttrs { VITE_API_BASE = "https://${cfg.domain}"; };
+        defaultText = lib.literalExpression "hipuppy.packages.\${system}.web, built for https://<domain>";
+      };
+    };
+
     memoryMax = mkOption {
       type = types.str;
       default = "512M";
@@ -171,6 +185,7 @@ in
   config = mkIf cfg.enable {
     assertions = [
       { assertion = !cfg.backup.enable || cfg.backup.ageRecipient != null; message = "services.hipuppy.backup needs ageRecipient"; }
+      { assertion = !cfg.web.enable || (cfg.caddy && lib.hasPrefix "https://" cfg.webOrigin); message = "services.hipuppy.web needs caddy and an https webOrigin"; }
       {
         assertion = cfg.admin.issuer == null || cfg.admin.subjects != [ ];
         message = "services.hipuppy.admin.subjects must list at least one admin";
@@ -300,19 +315,45 @@ in
       };
     };
 
-    services.caddy = mkIf cfg.caddy {
+    services.caddy = lib.mkMerge [ (mkIf cfg.caddy {
       enable = true;
-      virtualHosts.${cfg.domain}.extraConfig = ''
+      # No access logs: they'd record IP addresses (see the threat model).
+      virtualHosts.${cfg.domain} = {
+        logFormat = "output discard";
+        extraConfig = ''
+          encode zstd gzip
+          request_body {
+            max_size 11MB
+          }
+          reverse_proxy 127.0.0.1:${toString cfg.port}
+        '';
+      };
+    })
+    (mkIf cfg.web.enable {
+      virtualHosts.${lib.removePrefix "https://" cfg.webOrigin} = {
+      logFormat = "output discard";
+      extraConfig = ''
+        root * ${cfg.web.package}
         encode zstd gzip
-        request_body {
-          max_size 11MB
+        # The page carries its own hash-based CSP in a <meta> tag; these are
+        # the parts a <meta> tag can't set.
+        header {
+          Content-Security-Policy "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+          Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+          X-Content-Type-Options "nosniff"
+          X-Frame-Options "DENY"
+          Referrer-Policy "no-referrer"
+          Permissions-Policy "camera=(self), geolocation=(), microphone=(), payment=(), usb=()"
+          Cross-Origin-Opener-Policy "same-origin"
         }
-        reverse_proxy 127.0.0.1:${toString cfg.port}
-        log {
-          output discard
-        }
+        @immutable path /_app/immutable/*
+        header @immutable Cache-Control "public, max-age=31536000, immutable"
+        header /index.html Cache-Control "no-cache"
+        try_files {path} /index.html
+        file_server
       '';
-    };
+      };
+    }) ];
 
     systemd.services.hipuppy-backup = mkIf cfg.backup.enable {
       description = "Encrypted hi puppy! database backup";

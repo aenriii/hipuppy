@@ -42,9 +42,10 @@
           pkgs = pkgsFor system;
           craneLib = (crane.mkLib pkgs).overrideToolchain (toolchainFor system);
           server = pkgs.callPackage ./nix/server.nix { inherit craneLib; };
+          web = pkgs.callPackage ./nix/web.nix { inherit craneLib; };
         in
         {
-          inherit server;
+          inherit server web;
           default = server;
         });
 

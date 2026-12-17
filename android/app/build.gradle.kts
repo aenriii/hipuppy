@@ -1,5 +1,6 @@
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.tasks.Exec
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
@@ -36,6 +37,18 @@ abstract class CopyThemePacksTask : DefaultTask() {
     }
 }
 
+val skipRustCore = providers.gradleProperty("skipRustCore").isPresent
+val googleWebClientId = providers.gradleProperty("hipuppy.googleWebClientId").orElse("").get()
+val discordClientId = providers.gradleProperty("hipuppy.discordClientId").orElse("").get()
+
+val buildRustCore = tasks.register<Exec>("buildRustCore") {
+    group = "build"
+    description = "Builds hipuppy-core Android libraries and UniFFI Kotlin bindings"
+    workingDir = rootProject.layout.projectDirectory.dir("..").asFile
+    commandLine("bash", "scripts/build-android-core.sh")
+    onlyIf { !skipRustCore }
+}
+
 android {
     namespace = "app.hipuppy"
     compileSdk = 36
@@ -48,15 +61,28 @@ android {
         versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
+        buildConfigField("String", "DISCORD_CLIENT_ID", "\"$discordClientId\"")
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8787/v1\"")
+        }
         release {
             isMinifyEnabled = true
+            buildConfigField("String", "API_BASE_URL", "\"https://api.hipuppy.app/v1\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+        }
+    }
+
+    sourceSets {
+        getByName("main") {
+            kotlin.srcDir(layout.buildDirectory.dir("generated/hipuppy-core/kotlin"))
         }
     }
 
@@ -67,13 +93,25 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {
+        unitTests.isReturnDefaultValues = true
         unitTests.all {
             it.systemProperty(
                 "hipuppy.themes.packs.dir",
                 rootProject.layout.projectDirectory.dir("../themes/packs").asFile.absolutePath,
+            )
+            it.systemProperty(
+                "jna.library.path",
+                rootProject.layout.projectDirectory.dir("../target/debug").asFile.absolutePath,
+            )
+            it.systemProperty(
+                "hipuppy.test.server.url",
+                providers.gradleProperty("hipuppy.test.server.url")
+                    .orElse("http://localhost:8787/v1")
+                    .get(),
             )
         }
     }
@@ -82,6 +120,12 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
+tasks.configureEach {
+    if (name == "preBuild") {
+        dependsOn(buildRustCore)
     }
 }
 
@@ -115,9 +159,25 @@ dependencies {
 
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.google.identity.googleid)
+    implementation(libs.androidx.browser)
+    implementation(libs.androidx.exifinterface)
+
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.okhttp)
+    implementation(libs.zxing.core)
+    implementation(libs.jna) {
+        artifact {
+            type = "aar"
+        }
+    }
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.jna)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

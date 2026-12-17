@@ -431,6 +431,7 @@
   "reminder.channel_name": "task reminders",
   "reminder.channel_desc": "gentle on-device reminders for your tasks",
   "reminder.body": "time for {title}",
+  "reminder.body_private": "a little reminder is waiting for you",
 
   "meta.dom_default": "dom",
   "meta.saved": "saved!",
@@ -444,5 +445,6 @@
   "request.lookup": "look up",
   "request.found": "found @{username}!",
   "request.tab_inbox": "inbox",
-  "request.tab_send": "send"
+  "request.tab_send": "send",
+  "push.generic": "something new is waiting for you 🐾"
 }

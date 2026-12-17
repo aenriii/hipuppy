@@ -4370,6 +4370,17 @@
         }
       }
     },
+    "reminder.body_private": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a little reminder is waiting for you"
+          }
+        }
+      }
+    },
     "meta.dom_default": {
       "extractionState": "manual",
       "localizations": {
@@ -4487,6 +4498,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "send"
+          }
+        }
+      }
+    },
+    "push.generic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "something new is waiting for you 🐾"
           }
         }
       }

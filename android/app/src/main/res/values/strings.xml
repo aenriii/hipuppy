@@ -372,4 +372,56 @@
     <string name="error_unlock" formatted="false">couldn\'t unlock that. is the code right?</string>
     <string name="error_signature" formatted="false">something doesn\'t add up. for safety, we stopped here.</string>
     <string name="error_generic" formatted="false">that didn\'t work</string>
+    <string name="error_rule_goal_without_period" formatted="false">pick a schedule before adding a goal</string>
+    <string name="error_rule_bonus_without_goal" formatted="false">add a goal to use period bonuses or penalties</string>
+    <string name="error_rule_delta_too_large" formatted="false">that\'s too many points at once</string>
+    <string name="error_rule_goal_out_of_range" formatted="false">pick a goal between 1 and 1000</string>
+    <string name="error_rule_bad_cap" formatted="false">max per period has to be at least 1 and no smaller than the goal</string>
+    <string name="error_rule_bad_interval" formatted="false">pick between 2 and 366 days</string>
+    <string name="error_rule_bad_cost" formatted="false">cost has to be at least 1</string>
+    <string name="error_rule_bad_limit" formatted="false">limit has to be at least 1</string>
+    <string name="error_photo_too_large" formatted="false">that photo is still too big after shrinking</string>
+    <string name="action_week_monday" formatted="false">monday</string>
+    <string name="action_week_sunday" formatted="false">sunday</string>
+    <string name="action_week_saturday" formatted="false">saturday</string>
+    <string name="action_every_n_days" formatted="false">every n days</string>
+    <string name="action_every_n_count" formatted="false">every how many days?</string>
+    <string name="action_goal_count" formatted="false">how many times</string>
+    <string name="action_add_reminder" formatted="false">add a reminder</string>
+    <string name="claim_take_photo" formatted="false">take a photo</string>
+    <string name="claim_choose_photo" formatted="false">pick from photos</string>
+    <string name="claim_remove_photo" formatted="false">remove photo</string>
+    <string name="history_voided_reason">reason: %1$s</string>
+    <string name="history_view_photo" formatted="false">view photo</string>
+    <string name="settings_username" formatted="false">username</string>
+    <string name="settings_username_change" formatted="false">change @username</string>
+    <string name="settings_password_new" formatted="false">new password</string>
+    <string name="settings_password_sign_out_others" formatted="false">sign out my other devices</string>
+    <string name="settings_password_changed" formatted="false">password updated!</string>
+    <string name="settings_passkey_added" formatted="false">passkey added!</string>
+    <string name="settings_passkey_empty" formatted="false">no passkeys yet</string>
+    <string name="settings_blocks_empty" formatted="false">nobody blocked</string>
+    <string name="settings_export_saved" formatted="false">data saved!</string>
+    <string name="settings_recovery_rotated" formatted="false">new recovery code saved!</string>
+    <string name="settings_profile_saved" formatted="false">profile saved!</string>
+    <string name="settings_username_saved" formatted="false">username updated!</string>
+    <string name="signin_post_recovery_title" formatted="false">you\'re back in!</string>
+    <string name="signin_post_recovery_body" formatted="false">now\'s a good time to set a new password or add a passkey so getting in is easy next time.</string>
+    <string name="signin_skip" formatted="false">maybe later</string>
+    <string name="reminder_channel_name" formatted="false">task reminders</string>
+    <string name="reminder_channel_desc" formatted="false">gentle on-device reminders for your tasks</string>
+    <string name="reminder_body">time for %1$s</string>
+    <string name="reminder_body_private" formatted="false">a little reminder is waiting for you</string>
+    <string name="meta_dom_default" formatted="false">dom</string>
+    <string name="meta_saved" formatted="false">saved!</string>
+    <string name="limits_saved" formatted="false">limits saved!</string>
+    <string name="points_amount" formatted="false">how many points</string>
+    <string name="reward_pending_dom" formatted="false">waiting on you</string>
+    <string name="reward_fulfilled" formatted="false">given</string>
+    <string name="reward_declined" formatted="false">declined</string>
+    <string name="request_lookup" formatted="false">look up</string>
+    <string name="request_found">found @%1$s!</string>
+    <string name="request_tab_inbox" formatted="false">inbox</string>
+    <string name="request_tab_send" formatted="false">send</string>
+    <string name="push_generic" formatted="false">something new is waiting for you 🐾</string>
 </resources>

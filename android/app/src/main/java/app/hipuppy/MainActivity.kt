@@ -1,5 +1,6 @@
 package app.hipuppy
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -10,49 +11,60 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.hipuppy.theme.HiPuppyTheme
-import app.hipuppy.theme.ThemePreferences
-import app.hipuppy.theme.ThemeRepository
 import app.hipuppy.theme.ThemeSelection
 import app.hipuppy.ui.navigation.HiPuppyNavHost
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
+    private val appContainer: AppContainer
+        get() = (application as HiPuppyApp).container
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        val themeRepository = ThemeRepository(applicationContext.assets).apply {
-            loadBundledPacks()
-        }
-        val themePreferences = ThemePreferences(applicationContext)
+        handleOAuthIntent(intent)
+
+        val container = appContainer
 
         setContent {
-            val selection by themePreferences.selection.collectAsStateWithLifecycle(
+            val selection by container.themePreferences.selection.collectAsStateWithLifecycle(
                 initialValue = ThemeSelection(),
             )
             val scope = rememberCoroutineScope()
-            val availablePacks = remember(themeRepository) {
-                themeRepository.loadBundledPacks()
+            val availablePacks = remember(container.themeRepository) {
+                container.themeRepository.loadBundledPacks()
             }
 
             HiPuppyTheme(
                 packId = selection.packId,
                 accent = selection.accent,
-                repository = themeRepository,
+                repository = container.themeRepository,
             ) {
                 HiPuppyNavHost(
+                    container = container,
                     availablePacks = availablePacks,
                     themeSelection = selection,
                     onSelectPack = { packId ->
-                        scope.launch { themePreferences.setPackId(packId) }
+                        scope.launch { container.themePreferences.setPackId(packId) }
                     },
                     onSelectAccent = { accent ->
-                        scope.launch { themePreferences.setAccent(accent) }
+                        scope.launch { container.themePreferences.setAccent(accent) }
                     },
                 )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleOAuthIntent(intent)
+    }
+
+    private fun handleOAuthIntent(intent: Intent?) {
+        val data = intent?.data ?: return
+        appContainer.discordOAuth.handleRedirectUri(data)
     }
 }

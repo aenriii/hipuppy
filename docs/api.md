@@ -71,6 +71,7 @@ Unlock with `Vault.unlock(JSON(keys), unlocker, secret, credential)`, then keep 
 | `GET /me/passkeys`, `POST /me/passkeys/start` → `/finish`, `DELETE /me/passkeys/{id}` | add/remove passkeys |
 | `POST /me/oauth`, `DELETE /me/oauth/{provider}` | link/unlink |
 | `GET /me/sessions`, `DELETE /me/sessions/{id}` | devices |
+| `PUT /me/push` / `DELETE /me/push` | `{provider: "fcm"\|"apns"\|"unifiedpush", token}` for this session. For UnifiedPush the token is the https endpoint. |
 | `GET /me/notices`, `DELETE /me/notices/{id}` | e.g. `partner_left` |
 | `GET /me/blocks`, `PUT/DELETE /me/blocks/{username}` | |
 | `GET /me/export` | everything, sealed fields still sealed; decrypt locally |
@@ -139,6 +140,10 @@ In a **solo** context the one member is both dom and sub.
 ```
 
 `period.kind`: `none`, `daily`, `weekly` (+`week_start`: `monday|sunday|saturday`), `monthly`, `every_n_days` (+`n`, `anchor` date). `goal.kind`: `none`, `at_least`, `at_most` (+`count`). `proof`: `none|optional|required`. `marker`: `sub|dom|either`.
+
+## Push
+
+Pushes are **content-free**: FCM gets a data-only message `{"sync": "1"}`, UnifiedPush gets the body `1`, and APNs gets a generic alert with `loc-key` `push.generic`. The app then syncs (requests, contexts, the open context's actions/claims/redemptions) and shows a local notification built from decrypted data. Pings go to the *other* member after claims, voids, treat claims and their answers, manual points, new tasks or treats, meta/limits edits, check-ins, pause/resume and leaving; requests ping the recipient, and accepts ping the requester. Pings are coalesced per account (20 s).
 
 ## Blob relay
 

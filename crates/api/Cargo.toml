@@ -31,7 +31,7 @@ zeroize.workspace = true
 opaque-ke.workspace = true
 webauthn-rs = { version = "0.5", features = ["danger-allow-state-serialisation"] }
 totp-rs = { version = "5", features = ["otpauth"] }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "http2"] }
 jsonwebtoken = "9"
 url = "2"
 tower_governor = "0.7"

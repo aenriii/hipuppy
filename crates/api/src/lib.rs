@@ -4,6 +4,7 @@ pub mod admin;
 pub mod auth;
 pub mod config;
 pub mod error;
+pub mod push;
 pub mod routes;
 pub mod state;
 pub mod wire;

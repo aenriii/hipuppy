@@ -297,3 +297,37 @@ pub async fn delete_me(State(s): State<AppState>, a: Authed, Json(r): Json<Delet
     tracing::info!("account deleted");
     Ok(Json(OK))
 }
+
+#[derive(Deserialize)]
+pub struct PushIn {
+    /// `fcm`, `apns` or `unifiedpush` (token is then the endpoint URL).
+    provider: String,
+    token: String,
+}
+
+/// Registers this device's push token. Pushes are content-free pings.
+pub async fn set_push(State(s): State<AppState>, a: Authed, Json(r): Json<PushIn>) -> ApiResult<Json<Ok>> {
+    crate::push::validate(&r.provider, &r.token).map_err(|m| ApiError::bad("bad_push", m))?;
+    let mut c = s.conn().await?;
+    hipuppy_db::sqlx::query(
+        "INSERT INTO push_tokens (session_id, provider, token) VALUES ($1, $2, $3)
+         ON CONFLICT (session_id) DO UPDATE SET provider = $2, token = $3, updated_at = now()",
+    )
+    .bind(a.session)
+    .bind(&r.provider)
+    .bind(&r.token)
+    .execute(&mut *c)
+    .await
+    .map_err(hipuppy_db::DbError::from)?;
+    Ok(Json(OK))
+}
+
+pub async fn delete_push(State(s): State<AppState>, a: Authed) -> ApiResult<Json<Ok>> {
+    let mut c = s.conn().await?;
+    hipuppy_db::sqlx::query("DELETE FROM push_tokens WHERE session_id = $1")
+        .bind(a.session)
+        .execute(&mut *c)
+        .await
+        .map_err(hipuppy_db::DbError::from)?;
+    Ok(Json(OK))
+}

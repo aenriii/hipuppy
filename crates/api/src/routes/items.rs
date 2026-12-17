@@ -121,6 +121,7 @@ pub async fn create_action(State(s): State<AppState>, au: Authed, Path(id): Path
     let a = db::get_action(&mut tx, id, r.id).await?.ok_or(ApiError::NotFound)?;
     let out = action_out(&mut tx, &x, a).await?;
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(out))
 }
 
@@ -330,6 +331,7 @@ pub async fn complete(State(s): State<AppState>, au: Authed, Path(id): Path<Uuid
     };
     let row = db::get_completion(&mut tx, id, r.id).await?.ok_or(ApiError::NotFound)?;
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(CompleteOut { completion: completion_out(row), balance, period_count: count + 1 }))
 }
 
@@ -372,6 +374,7 @@ pub async fn void(State(s): State<AppState>, au: Authed, Path((id, cid)): Path<(
         x.balance
     };
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(BalanceOut { balance }))
 }
 
@@ -422,7 +425,7 @@ pub async fn create_reward(State(s): State<AppState>, au: Authed, Path(id): Path
     check_sealed(&r.sealed_body)?;
     RewardRule { cost: r.cost, max_claims: r.max_claims }.validate().map_err(rule_err)?;
     let mut tx = s.tx().await?;
-    load(&mut tx, au.account, id, Need::Dom, true).await?;
+    let x = load(&mut tx, au.account, id, Need::Dom, true).await?;
     if db::rewards(&mut tx, id).await?.len() >= MAX_REWARDS {
         return Err(ApiError::Conflict("too_many", "that's a lot of rewards already"));
     }
@@ -430,6 +433,7 @@ pub async fn create_reward(State(s): State<AppState>, au: Authed, Path(id): Path
     db::create_reward(&mut tx, r.id, id, r.cost, max, &r.sealed_body).await.map_err(dup)?;
     let row = db::lock_reward(&mut tx, id, r.id).await?.ok_or(ApiError::NotFound)?;
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(reward_out(row)))
 }
 
@@ -567,16 +571,18 @@ pub async fn redeem(State(s): State<AppState>, au: Authed, Path(id): Path<Uuid>,
     .unwrap_or(x.balance);
     let row = db::redemptions(&mut tx, id, None, 1).await?.into_iter().find(|d| d.id == r.id).ok_or(ApiError::NotFound)?;
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(RedeemOut { redemption: redemption_out(row), balance }))
 }
 
 pub async fn fulfill(State(s): State<AppState>, au: Authed, Path((id, rid)): Path<(Uuid, Uuid)>) -> ApiResult<Json<Ok>> {
     let mut tx = s.tx().await?;
-    load(&mut tx, au.account, id, Need::Dom, true).await?;
+    let x = load(&mut tx, au.account, id, Need::Dom, true).await?;
     db::resolve_redemption(&mut tx, id, rid, "fulfilled", None)
         .await?
         .ok_or(ApiError::Conflict("not_claimed", "that one's already been handled"))?;
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(OK))
 }
 
@@ -603,6 +609,7 @@ pub async fn decline(State(s): State<AppState>, au: Authed, Path((id, rid)): Pat
     .await?
     .unwrap_or(x.balance);
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(BalanceOut { balance }))
 }
 
@@ -663,5 +670,6 @@ pub async fn adjust(State(s): State<AppState>, au: Authed, Path(id): Path<Uuid>,
     .await?
     .unwrap_or(x.balance);
     commit(tx).await?;
+    s.poke_partner(&x, au.account);
     Ok(Json(BalanceOut { balance }))
 }

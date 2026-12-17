@@ -92,6 +92,7 @@ pub async fn create(State(s): State<AppState>, a: Authed, Json(r): Json<CreateIn
         .map_err(|e| crate::auth::unique_violation_to_conflict(e, "request_exists", "you already asked them that"))?;
     let row = dbctx::get_request(&mut tx, id).await?.ok_or(ApiError::NotFound)?;
     tx.commit().await.map_err(hipuppy_db::DbError::from)?;
+    s.poke([target.id]);
     Ok(Json(out(a.account, row)))
 }
 
@@ -147,6 +148,7 @@ pub async fn accept(State(s): State<AppState>, a: Authed, Path(id): Path<Uuid>, 
     let ctx = dbctx::get_context(&mut tx, r.context_id).await?.ok_or(ApiError::NotFound)?;
     let o = context_out(&mut tx, a.account, ctx).await?;
     tx.commit().await.map_err(hipuppy_db::DbError::from)?;
+    s.poke([req.from_id]);
     Ok(Json(o))
 }
 

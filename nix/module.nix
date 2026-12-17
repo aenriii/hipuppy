@@ -21,7 +21,9 @@ let
       "opaque_setup:${generated "opaque_setup" cfg.opaqueSetupFile}"
     ]
     ++ lib.optional (cfg.discord.clientSecretFile != null) "discord_client_secret:${cfg.discord.clientSecretFile}"
-    ++ lib.optional (cfg.admin.clientSecretFile != null) "admin_client_secret:${cfg.admin.clientSecretFile}";
+    ++ lib.optional (cfg.admin.clientSecretFile != null) "admin_client_secret:${cfg.admin.clientSecretFile}"
+    ++ lib.optional (cfg.push.fcmServiceAccountFile != null) "fcm_service_account:${cfg.push.fcmServiceAccountFile}"
+    ++ lib.optional (cfg.push.apns.keyFile != null) "apns_key:${cfg.push.apns.keyFile}";
 in
 {
   options.services.hipuppy = {
@@ -127,6 +129,21 @@ in
       };
     };
 
+    push = {
+      fcmServiceAccountFile = mkOption {
+        type = types.nullOr types.path;
+        default = null;
+        description = "Google service account JSON with FCM send rights.";
+      };
+      apns = {
+        keyFile = mkOption { type = types.nullOr types.path; default = null; description = "APNs .p8 key."; };
+        keyId = mkOption { type = types.nullOr types.str; default = null; };
+        teamId = mkOption { type = types.nullOr types.str; default = null; };
+        topic = mkOption { type = types.nullOr types.str; default = null; example = "app.hipuppy.ios"; };
+        sandbox = mkOption { type = types.bool; default = false; };
+      };
+    };
+
     memoryMax = mkOption {
       type = types.str;
       default = "512M";
@@ -229,6 +246,12 @@ in
       }
       // optionalAttrs (cfg.moderationKey != null) { HIPUPPY_MODERATION_KEY = cfg.moderationKey; }
       // optionalAttrs (cfg.discord.clientId != null) { HIPUPPY_DISCORD_CLIENT_ID = cfg.discord.clientId; }
+      // optionalAttrs (cfg.push.apns.keyFile != null) {
+        HIPUPPY_APNS_KEY_ID = cfg.push.apns.keyId;
+        HIPUPPY_APNS_TEAM_ID = cfg.push.apns.teamId;
+        HIPUPPY_APNS_TOPIC = cfg.push.apns.topic;
+        HIPUPPY_APNS_SANDBOX = if cfg.push.apns.sandbox then "1" else "0";
+      }
       // optionalAttrs (cfg.admin.issuer != null) {
         HIPUPPY_ADMIN_ISSUER = cfg.admin.issuer;
         HIPUPPY_ADMIN_CLIENT_ID = cfg.admin.clientId;

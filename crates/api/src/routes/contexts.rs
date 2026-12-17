@@ -178,10 +178,11 @@ pub struct VersionOut {
 pub async fn set_meta(State(s): State<AppState>, a: Authed, Path(id): Path<Uuid>, Json(r): Json<VersionedIn>) -> ApiResult<Json<VersionOut>> {
     check_sealed(&r.sealed)?;
     let mut c = s.conn().await?;
-    load(&mut c, a.account, id, Need::Member, false).await?;
+    let x = load(&mut c, a.account, id, Need::Member, false).await?;
     let v = dbctx::set_meta(&mut c, id, &r.sealed, r.base_version)
         .await?
         .ok_or(ApiError::Conflict("stale", "someone else changed this first; reload and try again"))?;
+    s.poke_partner(&x, a.account);
     Ok(Json(VersionOut { version: v }))
 }
 
@@ -202,10 +203,11 @@ pub async fn set_tz(State(s): State<AppState>, a: Authed, Path(id): Path<Uuid>, 
 pub async fn set_limits(State(s): State<AppState>, a: Authed, Path(id): Path<Uuid>, Json(r): Json<VersionedIn>) -> ApiResult<Json<VersionOut>> {
     check_sealed(&r.sealed)?;
     let mut c = s.conn().await?;
-    load(&mut c, a.account, id, Need::Sub, false).await?;
+    let x = load(&mut c, a.account, id, Need::Sub, false).await?;
     let v = dbctx::set_limits(&mut c, id, &r.sealed, r.base_version)
         .await?
         .ok_or(ApiError::Conflict("stale", "your limits changed elsewhere; reload and try again"))?;
+    s.poke_partner(&x, a.account);
     Ok(Json(VersionOut { version: v }))
 }
 
@@ -228,15 +230,17 @@ pub async fn ack_limits(State(s): State<AppState>, a: Authed, Path(id): Path<Uui
 /// nothing can be claimed or spent, and no period is judged.
 pub async fn pause(State(s): State<AppState>, a: Authed, Path(id): Path<Uuid>) -> ApiResult<Json<Ok>> {
     let mut c = s.conn().await?;
-    load(&mut c, a.account, id, Need::Member, false).await?;
+    let x = load(&mut c, a.account, id, Need::Member, false).await?;
     dbctx::set_status(&mut c, id, "paused").await?;
+    s.poke_partner(&x, a.account);
     Ok(Json(OK))
 }
 
 pub async fn resume(State(s): State<AppState>, a: Authed, Path(id): Path<Uuid>) -> ApiResult<Json<Ok>> {
     let mut c = s.conn().await?;
-    load(&mut c, a.account, id, Need::Member, false).await?;
+    let x = load(&mut c, a.account, id, Need::Member, false).await?;
     dbctx::set_status(&mut c, id, "active").await?;
+    s.poke_partner(&x, a.account);
     Ok(Json(OK))
 }
 
@@ -248,6 +252,7 @@ pub async fn leave(State(s): State<AppState>, a: Authed, Path(id): Path<Uuid>) -
     let partner = (!x.is_solo()).then(|| x.partner_of(a.account));
     dbctx::delete_context(&mut tx, id, partner).await?;
     tx.commit().await.map_err(hipuppy_db::DbError::from)?;
+    s.poke(partner);
     Ok(Json(OK))
 }
 
@@ -270,10 +275,11 @@ pub async fn add_checkin(State(s): State<AppState>, a: Authed, Path(id): Path<Uu
     check_sealed(&r.sealed_body)?;
     let mut c = s.conn().await?;
     // Check-ins work even while paused: that's when they matter most.
-    load(&mut c, a.account, id, Need::Member, false).await?;
+    let x = load(&mut c, a.account, id, Need::Member, false).await?;
     dbctx::add_checkin(&mut c, r.id, id, a.account, &r.sealed_body)
         .await
         .map_err(|e| crate::auth::unique_violation_to_conflict(e, "duplicate", "already saved"))?;
+    s.poke_partner(&x, a.account);
     Ok(Json(OK))
 }
 

@@ -62,6 +62,7 @@ pub struct Inner {
     pub webauthn: Webauthn,
     pub http: reqwest::Client,
     pub jwks: crate::auth::oauth::JwksCache,
+    pub push: crate::push::Push,
 }
 
 impl std::ops::Deref for AppState {
@@ -97,6 +98,7 @@ impl AppState {
             webauthn,
             http,
             jwks: Default::default(),
+            push: Default::default(),
         })))
     }
 

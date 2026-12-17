@@ -109,6 +109,7 @@ pub fn router(state: AppState) -> Router {
         .route("/me/oauth/{provider}", delete(oauth::unlink))
         .route("/me/sessions", get(me::sessions))
         .route("/me/sessions/{id}", delete(me::end_session))
+        .route("/me/push", put(me::set_push).delete(me::delete_push))
         .route("/me/notices", get(me::notices))
         .route("/me/notices/{id}", delete(me::dismiss_notice))
         .route("/me/blocks", get(me::blocks))

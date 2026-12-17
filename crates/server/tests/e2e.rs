@@ -456,6 +456,12 @@ async fn the_whole_mvp() {
 
     // Jane opens the claim and the photo.
     let comps = jane.get(&format!("{c}/completions?action={action_id}&limit=10")).await;
+
+    // Push tokens: bad endpoints are refused; registering and removing works.
+    jane.expect(reqwest::Method::PUT, "/me/push", Some(json!({"provider": "unifiedpush", "token": "http://10.0.0.1/x"})), 400, "bad_push").await;
+    jane.put("/me/push", json!({"provider": "unifiedpush", "token": "https://push.example.org/up/abc"})).await;
+    let (st, _) = jane.call(reqwest::Method::DELETE, "/me/push", None).await;
+    assert_eq!(st, 200);
     let latest = comps.as_array().unwrap().iter().find(|x| x["id"] == c2).unwrap();
     let opened: CompletionBody = jkey.open_json(&ctx_id, "completion", &c2, latest["sealed_body"].as_str().unwrap()).unwrap();
     let r = &opened.proof[0];

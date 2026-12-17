@@ -32,6 +32,7 @@ pub struct Config {
     pub terms_version: i32,
     /// Per-IP rate limiting (always on in production; tests turn it off).
     pub rate_limit: bool,
+    pub push: crate::push::PushConfig,
 }
 
 #[derive(Debug, Clone)]
@@ -110,6 +111,7 @@ impl Config {
             trust_proxy: var("HIPUPPY_TRUST_PROXY").is_some_and(|v| v == "1" || v == "true"),
             terms_version: var("HIPUPPY_TERMS_VERSION").map(|v| v.parse()).transpose()?.unwrap_or(1),
             rate_limit: var("HIPUPPY_RATE_LIMIT").is_none_or(|v| v != "0" && v != "false"),
+            push: crate::push::config_from_env()?,
         })
     }
 
@@ -131,6 +133,7 @@ impl Config {
             trust_proxy: false,
             terms_version: 1,
             rate_limit: false,
+            push: Default::default(),
         }
     }
 }

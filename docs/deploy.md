@@ -62,6 +62,8 @@ The module sets these for you. When running the binary yourself:
 | `HIPUPPY_GOOGLE_CLIENT_IDS`, `HIPUPPY_APPLE_CLIENT_IDS` | | accepted ID-token audiences |
 | `HIPUPPY_DISCORD_CLIENT_ID` + credential `discord_client_secret` | | |
 | `HIPUPPY_ADMIN_ISSUER`, `HIPUPPY_ADMIN_CLIENT_ID`, `HIPUPPY_ADMIN_SUBS` + credential `admin_client_secret` | | admin panel |
+| credential `fcm_service_account` | | FCM service account JSON |
+| `HIPUPPY_APNS_KEY_ID`, `HIPUPPY_APNS_TEAM_ID`, `HIPUPPY_APNS_TOPIC`, `HIPUPPY_APNS_SANDBOX` + credential `apns_key` | | APNs |
 | `HIPUPPY_MODERATION_KEY` | | report evidence key |
 | `HIPUPPY_TRUST_PROXY` | off | use `X-Forwarded-For` (only behind a proxy you run) |
 | `HIPUPPY_TERMS_VERSION` | 1 | bump to make everyone re-accept |

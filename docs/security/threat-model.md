@@ -18,6 +18,7 @@ The design goal: **if our database, blob storage and backups leak in full, the l
 | Action titles, descriptions, notes, reward names, pet names, praise, limits, check-ins, profiles, request notes | **No**: end-to-end encrypted | |
 | Photos | **No**: encrypted, padded, not linked to an account or claim at rest | |
 | Report evidence | Only the moderation key holder (admin browser) | |
+| Push tokens, and when a device gets pinged | Yes; providers (Google, Apple, your UnifiedPush distributor) see only that a ping happened | pushes carry no content |
 | IP addresses | Transiently (rate limiting, logs at `info` don't include them) | |
 
 ## Attackers and what they get
@@ -40,6 +41,7 @@ The design goal: **if our database, blob storage and backups leak in full, the l
 
 - **No OAuth nonce** in native Google/Apple sign-in. A stolen, still-valid ID token for this app's audience could be replayed within its lifetime.
 - **Blob unlinkability holds only at rest.** A live attacker can correlate an upload's timing with the claim that follows it.
+- **UnifiedPush endpoints** are URLs the server POSTs to. We accept only https on port 443 with a public-looking host name, but a hostile DNS record could still point one at an internal address. Run the server where its outbound traffic can't reach anything sensitive.
 - **Metadata is visible** (table above). We chose authoritative points over metadata privacy.
 - **Key substitution** is only detected if people compare safety numbers.
 - **No forward secrecy** for context data: a leaked context key decrypts that context's history. Records are long-lived shared state, not messages.

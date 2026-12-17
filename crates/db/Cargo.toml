@@ -1,0 +1,15 @@
+[package]
+name = "hipuppy-db"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sqlx.workspace = true
+jiff.workspace = true
+jiff-sqlx = { version = "0.1", features = ["postgres"] }
+uuid.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

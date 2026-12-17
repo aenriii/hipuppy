@@ -74,7 +74,7 @@
               export HIPUPPY_ROOT="$PWD"
               export PGDATA="$PWD/.dev/pg"
               export PGHOST="$PWD/.dev/sock"
-              export DATABASE_URL="postgres:///hipuppy?host=$PGHOST"
+              export DATABASE_URL="postgres://hipuppy@localhost/hipuppy?host=$PGHOST"
             '';
           };
 

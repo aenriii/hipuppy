@@ -29,6 +29,7 @@ pub mod keys;
 pub mod opaque;
 pub mod pow;
 pub mod recovery;
+pub mod sealed_box;
 
 use thiserror::Error;
 

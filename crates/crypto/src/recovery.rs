@@ -24,6 +24,24 @@ impl RecoveryCode {
         &self.0[..]
     }
 
+    /// The Ed25519 key that proves possession of this code to the server.
+    /// The server stores only [`RecoveryCode::auth_public`].
+    pub fn auth_key(&self) -> ed25519_dalek::SigningKey {
+        let seed = crate::derive(self.secret(), "recovery-auth");
+        ed25519_dalek::SigningKey::from_bytes(seed.as_bytes())
+    }
+
+    /// Base64url public half of [`RecoveryCode::auth_key`].
+    pub fn auth_public(&self) -> String {
+        crate::b64::encode(self.auth_key().verifying_key().to_bytes())
+    }
+
+    /// Signs a server login challenge.
+    pub fn sign_challenge(&self, challenge: &[u8]) -> [u8; 64] {
+        use ed25519_dalek::Signer;
+        self.auth_key().sign(&challenge_message(challenge)).to_bytes()
+    }
+
     /// Human form: 32 chars in groups of 4.
     pub fn display(&self) -> String {
         let mut bits: u64 = 0;
@@ -77,6 +95,17 @@ impl RecoveryCode {
     }
 }
 
+fn challenge_message(challenge: &[u8]) -> Vec<u8> {
+    crate::aead::Aad::new("recovery-login").with(challenge).bytes().to_vec()
+}
+
+/// Server side: checks a recovery login signature against the stored public key.
+pub fn verify_challenge(public_b64: &str, challenge: &[u8], signature: &[u8]) -> Result<()> {
+    let vk = ed25519_dalek::VerifyingKey::from_bytes(&crate::b64::decode32(public_b64)?).map_err(|_| CryptoError::Malformed)?;
+    let sig = ed25519_dalek::Signature::from_slice(signature).map_err(|_| CryptoError::Malformed)?;
+    vk.verify_strict(&challenge_message(challenge), &sig).map_err(|_| CryptoError::Signature)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -91,6 +120,15 @@ mod tests {
             let sloppy = s.to_lowercase().replace('-', " ").replace('0', "o").replace('1', "l");
             assert_eq!(RecoveryCode::parse(&sloppy).unwrap().secret(), c.secret());
         }
+    }
+
+    #[test]
+    fn challenge_signing() {
+        let c = RecoveryCode::generate();
+        let sig = c.sign_challenge(b"nonce");
+        assert!(verify_challenge(&c.auth_public(), b"nonce", &sig).is_ok());
+        assert!(verify_challenge(&c.auth_public(), b"other", &sig).is_err());
+        assert!(verify_challenge(&RecoveryCode::generate().auth_public(), b"nonce", &sig).is_err());
     }
 
     #[test]

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">hi puppy!</string>
+
+    <!-- Skeleton placeholder strings (to be replaced by generated localization) -->
+    <string name="skeleton_nav_back">Back</string>
+    <string name="skeleton_nav_settings">Settings</string>
+
+    <string name="skeleton_welcome_title">hi puppy!</string>
+    <string name="skeleton_welcome_subtitle">a cozy, end-to-end encrypted accountability space for you and your people</string>
+    <string name="skeleton_welcome_continue">let\'s go</string>
+    <string name="skeleton_welcome_theme_button">pick a theme</string>
+
+    <string name="skeleton_home_title">hi puppy!</string>
+    <string name="skeleton_home_empty_title">no pups here yet</string>
+    <string name="skeleton_home_empty_body">when you join or create a space, it\'ll show up right here.</string>
+    <string name="skeleton_home_preview_context">peek at a sample space</string>
+    <string name="skeleton_home_welcome_link">back to welcome</string>
+
+    <string name="skeleton_context_title">cozy space</string>
+    <string name="skeleton_context_points_label">treats</string>
+    <string name="skeleton_context_points_placeholder">0</string>
+    <string name="skeleton_context_status_title">all quiet for now</string>
+    <string name="skeleton_context_status_body">tasks, check-ins, and rewards will live here once sync is wired up.</string>
+    <string name="skeleton_context_sample_success">good pup</string>
+    <string name="skeleton_context_sample_warning">gentle nudge</string>
+    <string name="skeleton_context_sample_points">120 pts</string>
+
+    <string name="skeleton_settings_title">settings</string>
+    <string name="skeleton_settings_theme_section">theme</string>
+    <string name="skeleton_settings_pack_label">themepack</string>
+    <string name="skeleton_settings_follow_system">follow system (latte / mocha)</string>
+    <string name="skeleton_settings_accent_label">accent color</string>
+    <string name="skeleton_settings_preview_label">live preview</string>
+    <string name="skeleton_settings_preview_primary">primary</string>
+    <string name="skeleton_settings_preview_secondary">secondary</string>
+    <string name="skeleton_settings_preview_tertiary">tertiary</string>
+    <string name="skeleton_settings_preview_success">success</string>
+    <string name="skeleton_settings_preview_warning">warning</string>
+    <string name="skeleton_settings_preview_points">points</string>
+    <string name="skeleton_settings_pack_meta">%1$s · v%2$s</string>
+</resources>

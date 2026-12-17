@@ -424,4 +424,16 @@
     <string name="request_tab_inbox" formatted="false">inbox</string>
     <string name="request_tab_send" formatted="false">send</string>
     <string name="push_generic" formatted="false">something new is waiting for you 🐾</string>
+    <string name="error_passkey_unsupported" formatted="false">this browser doesn\'t support passkeys</string>
+    <string name="action_history" formatted="false">past periods</string>
+    <string name="action_no_history" formatted="false">no closed periods yet</string>
+    <string name="action_outcome_success" formatted="false">met</string>
+    <string name="action_outcome_fail" formatted="false">missed</string>
+    <string name="action_outcome_neutral" formatted="false">closed</string>
+    <string name="context_adjust_points" formatted="false">adjust points</string>
+    <string name="claim_photo_ready" formatted="false">photo ready</string>
+    <string name="reward_note" formatted="false">add a note</string>
+    <string name="meta_tz_hint" formatted="false">iana timezone, like America/New_York</string>
+    <string name="settings_passkey_prf_note" formatted="false">some passkeys can unlock your things all by themselves. if yours can\'t, you\'ll use your recovery code on new devices.</string>
+    <string name="settings_recovery_new_title" formatted="false">your new recovery code</string>
 </resources>

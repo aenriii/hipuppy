@@ -4512,6 +4512,138 @@
           }
         }
       }
+    },
+    "error.passkey_unsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this browser doesn't support passkeys"
+          }
+        }
+      }
+    },
+    "action.history": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "past periods"
+          }
+        }
+      }
+    },
+    "action.no_history": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no closed periods yet"
+          }
+        }
+      }
+    },
+    "action.outcome_success": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "met"
+          }
+        }
+      }
+    },
+    "action.outcome_fail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "missed"
+          }
+        }
+      }
+    },
+    "action.outcome_neutral": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "closed"
+          }
+        }
+      }
+    },
+    "context.adjust_points": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adjust points"
+          }
+        }
+      }
+    },
+    "claim.photo_ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "photo ready"
+          }
+        }
+      }
+    },
+    "reward.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add a note"
+          }
+        }
+      }
+    },
+    "meta.tz_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iana timezone, like America/New_York"
+          }
+        }
+      }
+    },
+    "settings.passkey_prf_note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "some passkeys can unlock your things all by themselves. if yours can't, you'll use your recovery code on new devices."
+          }
+        }
+      }
+    },
+    "settings.recovery_new_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "your new recovery code"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

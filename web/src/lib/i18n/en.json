@@ -421,5 +421,17 @@
   "request.found": "found @{username}!",
   "request.tab_inbox": "inbox",
   "request.tab_send": "send",
-  "push.generic": "something new is waiting for you 🐾"
+  "push.generic": "something new is waiting for you 🐾",
+  "error.passkey_unsupported": "this browser doesn't support passkeys",
+  "action.history": "past periods",
+  "action.no_history": "no closed periods yet",
+  "action.outcome_success": "met",
+  "action.outcome_fail": "missed",
+  "action.outcome_neutral": "closed",
+  "context.adjust_points": "adjust points",
+  "claim.photo_ready": "photo ready",
+  "reward.note": "add a note",
+  "meta.tz_hint": "iana timezone, like America/New_York",
+  "settings.passkey_prf_note": "some passkeys can unlock your things all by themselves. if yours can't, you'll use your recovery code on new devices.",
+  "settings.recovery_new_title": "your new recovery code"
 }

@@ -1,2 +1,7 @@
 [alias]
 xtask = "run -q -p xtask --"
+
+# Use curve25519-dalek's portable backend everywhere. Its AVX-512 backend had
+# an arithmetic bug (RUSTSEC-2026-0620) and the speed doesn't matter for us.
+[build]
+rustflags = ["--cfg", 'curve25519_dalek_backend="serial"']

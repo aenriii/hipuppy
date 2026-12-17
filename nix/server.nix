@@ -6,6 +6,7 @@ let
     fileset = lib.fileset.unions [
       ../Cargo.toml
       ../Cargo.lock
+      ../.cargo
       ../crates
       ../i18n
       ../themes

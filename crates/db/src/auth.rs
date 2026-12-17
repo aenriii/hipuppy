@@ -339,6 +339,7 @@ pub async fn sweep(c: &mut PgConnection) -> Result<()> {
     sqlx::query("DELETE FROM sessions WHERE refresh_expires < now()").execute(&mut *c).await?;
     sqlx::query("DELETE FROM username_cooldowns WHERE until < now()").execute(&mut *c).await?;
     sqlx::query("DELETE FROM blob_tickets WHERE expires_at < now()").execute(&mut *c).await?;
-    sqlx::query("DELETE FROM blob_quota WHERE day < current_date - 2").execute(c).await?;
+    sqlx::query("DELETE FROM blob_quota WHERE day < current_date - 2").execute(&mut *c).await?;
+    sqlx::query("DELETE FROM admin_sessions WHERE expires_at < now()").execute(c).await?;
     Ok(())
 }

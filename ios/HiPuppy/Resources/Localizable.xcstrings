@@ -3940,6 +3940,556 @@
           }
         }
       }
+    },
+    "error.rule_goal_without_period": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pick a schedule before adding a goal"
+          }
+        }
+      }
+    },
+    "error.rule_bonus_without_goal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add a goal to use period bonuses or penalties"
+          }
+        }
+      }
+    },
+    "error.rule_delta_too_large": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "that's too many points at once"
+          }
+        }
+      }
+    },
+    "error.rule_goal_out_of_range": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pick a goal between 1 and 1000"
+          }
+        }
+      }
+    },
+    "error.rule_bad_cap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "max per period has to be at least 1 and no smaller than the goal"
+          }
+        }
+      }
+    },
+    "error.rule_bad_interval": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pick between 2 and 366 days"
+          }
+        }
+      }
+    },
+    "error.rule_bad_cost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cost has to be at least 1"
+          }
+        }
+      }
+    },
+    "error.rule_bad_limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "limit has to be at least 1"
+          }
+        }
+      }
+    },
+    "error.photo_too_large": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "that photo is still too big after shrinking"
+          }
+        }
+      }
+    },
+    "action.week_monday": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "monday"
+          }
+        }
+      }
+    },
+    "action.week_sunday": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sunday"
+          }
+        }
+      }
+    },
+    "action.week_saturday": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "saturday"
+          }
+        }
+      }
+    },
+    "action.every_n_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every n days"
+          }
+        }
+      }
+    },
+    "action.every_n_count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every how many days?"
+          }
+        }
+      }
+    },
+    "action.goal_count": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how many times"
+          }
+        }
+      }
+    },
+    "action.add_reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add a reminder"
+          }
+        }
+      }
+    },
+    "claim.take_photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "take a photo"
+          }
+        }
+      }
+    },
+    "claim.choose_photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pick from photos"
+          }
+        }
+      }
+    },
+    "claim.remove_photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remove photo"
+          }
+        }
+      }
+    },
+    "history.voided_reason": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reason: %1$@"
+          }
+        }
+      }
+    },
+    "history.view_photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "view photo"
+          }
+        }
+      }
+    },
+    "settings.username": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "username"
+          }
+        }
+      }
+    },
+    "settings.username_change": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "change @username"
+          }
+        }
+      }
+    },
+    "settings.password_new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "new password"
+          }
+        }
+      }
+    },
+    "settings.password_sign_out_others": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sign out my other devices"
+          }
+        }
+      }
+    },
+    "settings.password_changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "password updated!"
+          }
+        }
+      }
+    },
+    "settings.passkey_added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "passkey added!"
+          }
+        }
+      }
+    },
+    "settings.passkey_empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no passkeys yet"
+          }
+        }
+      }
+    },
+    "settings.blocks_empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nobody blocked"
+          }
+        }
+      }
+    },
+    "settings.export_saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "data saved!"
+          }
+        }
+      }
+    },
+    "settings.recovery_rotated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "new recovery code saved!"
+          }
+        }
+      }
+    },
+    "settings.profile_saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "profile saved!"
+          }
+        }
+      }
+    },
+    "settings.username_saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "username updated!"
+          }
+        }
+      }
+    },
+    "signin.post_recovery_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you're back in!"
+          }
+        }
+      }
+    },
+    "signin.post_recovery_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "now's a good time to set a new password or add a passkey so getting in is easy next time."
+          }
+        }
+      }
+    },
+    "signin.skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "maybe later"
+          }
+        }
+      }
+    },
+    "reminder.channel_name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "task reminders"
+          }
+        }
+      }
+    },
+    "reminder.channel_desc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gentle on-device reminders for your tasks"
+          }
+        }
+      }
+    },
+    "reminder.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "time for %1$@"
+          }
+        }
+      }
+    },
+    "meta.dom_default": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dom"
+          }
+        }
+      }
+    },
+    "meta.saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "saved!"
+          }
+        }
+      }
+    },
+    "limits.saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "limits saved!"
+          }
+        }
+      }
+    },
+    "points.amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "how many points"
+          }
+        }
+      }
+    },
+    "reward.pending_dom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting on you"
+          }
+        }
+      }
+    },
+    "reward.fulfilled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "given"
+          }
+        }
+      }
+    },
+    "reward.declined": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "declined"
+          }
+        }
+      }
+    },
+    "request.lookup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "look up"
+          }
+        }
+      }
+    },
+    "request.found": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "found @%1$@!"
+          }
+        }
+      }
+    },
+    "request.tab_inbox": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inbox"
+          }
+        }
+      }
+    },
+    "request.tab_send": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "send"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

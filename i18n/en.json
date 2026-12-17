@@ -385,5 +385,64 @@
   "error.last_login_method": "that's your only way to sign in, so it has to stay",
   "error.unlock": "couldn't unlock that. is the code right?",
   "error.signature": "something doesn't add up. for safety, we stopped here.",
-  "error.generic": "that didn't work"
+  "error.generic": "that didn't work",
+  "error.rule_goal_without_period": "pick a schedule before adding a goal",
+  "error.rule_bonus_without_goal": "add a goal to use period bonuses or penalties",
+  "error.rule_delta_too_large": "that's too many points at once",
+  "error.rule_goal_out_of_range": "pick a goal between 1 and 1000",
+  "error.rule_bad_cap": "max per period has to be at least 1 and no smaller than the goal",
+  "error.rule_bad_interval": "pick between 2 and 366 days",
+  "error.rule_bad_cost": "cost has to be at least 1",
+  "error.rule_bad_limit": "limit has to be at least 1",
+  "error.photo_too_large": "that photo is still too big after shrinking",
+
+  "action.week_monday": "monday",
+  "action.week_sunday": "sunday",
+  "action.week_saturday": "saturday",
+  "action.every_n_days": "every n days",
+  "action.every_n_count": "every how many days?",
+  "action.goal_count": "how many times",
+  "action.add_reminder": "add a reminder",
+
+  "claim.take_photo": "take a photo",
+  "claim.choose_photo": "pick from photos",
+  "claim.remove_photo": "remove photo",
+
+  "history.voided_reason": "reason: {reason}",
+  "history.view_photo": "view photo",
+
+  "settings.username": "username",
+  "settings.username_change": "change @username",
+  "settings.password_new": "new password",
+  "settings.password_sign_out_others": "sign out my other devices",
+  "settings.password_changed": "password updated!",
+  "settings.passkey_added": "passkey added!",
+  "settings.passkey_empty": "no passkeys yet",
+  "settings.blocks_empty": "nobody blocked",
+  "settings.export_saved": "data saved!",
+  "settings.recovery_rotated": "new recovery code saved!",
+  "settings.profile_saved": "profile saved!",
+  "settings.username_saved": "username updated!",
+
+  "signin.post_recovery_title": "you're back in!",
+  "signin.post_recovery_body": "now's a good time to set a new password or add a passkey so getting in is easy next time.",
+  "signin.skip": "maybe later",
+
+  "reminder.channel_name": "task reminders",
+  "reminder.channel_desc": "gentle on-device reminders for your tasks",
+  "reminder.body": "time for {title}",
+
+  "meta.dom_default": "dom",
+  "meta.saved": "saved!",
+  "limits.saved": "limits saved!",
+  "points.amount": "how many points",
+
+  "reward.pending_dom": "waiting on you",
+  "reward.fulfilled": "given",
+  "reward.declined": "declined",
+
+  "request.lookup": "look up",
+  "request.found": "found @{username}!",
+  "request.tab_inbox": "inbox",
+  "request.tab_send": "send"
 }

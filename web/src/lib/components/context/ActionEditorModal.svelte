@@ -255,7 +255,7 @@
 					/>
 				</div>
 				<div class="field" style="flex: 1;">
-					<label for="act-anchor">anchor</label>
+					<label for="act-anchor">{t('action.anchor')}</label>
 					<input id="act-anchor" class="input" type="date" bind:value={anchorDate} disabled={busy} />
 				</div>
 			</div>

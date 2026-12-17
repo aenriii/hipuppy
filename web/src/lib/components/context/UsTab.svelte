@@ -487,7 +487,7 @@
 
 			<div class="field">
 				<label for="meta-praise">{t('meta.praise')}</label>
-				<input id="meta-praise" class="input" type="text" placeholder="good {'{pet}'}!" bind:value={praise} />
+				<input id="meta-praise" class="input" type="text" placeholder={t('meta.praise_placeholder')} bind:value={praise} />
 				<span class="field-hint">{t('meta.praise_hint', { pet: '{pet}' })}</span>
 			</div>
 

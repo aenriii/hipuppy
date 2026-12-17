@@ -142,7 +142,7 @@
 	{/if}
 
 	{#if snapshot && snapshot.notices.length > 0}
-		<section class="stack-sm" aria-label="notices">
+		<section class="stack-sm" aria-label={t('home.notices')}>
 			{#each snapshot.notices as notice (notice.id)}
 				<div class="card row-between">
 					<span class="small">

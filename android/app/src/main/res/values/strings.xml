@@ -97,6 +97,7 @@
         <item quantity="one">%1$d request waiting</item>
         <item quantity="other">%1$d requests waiting</item>
     </plurals>
+    <string name="home_notices" formatted="false">notices</string>
     <string name="home_role_dom" formatted="false">you\'re their dom</string>
     <string name="home_role_sub" formatted="false">you\'re their sub</string>
     <string name="home_role_solo" formatted="false">just you</string>
@@ -216,6 +217,10 @@
     <string name="reward_title_hint" formatted="false">head pats, a movie night, picking dinner…</string>
     <string name="reward_description" formatted="false">details</string>
     <string name="reward_cost" formatted="false">cost</string>
+    <plurals name="reward_price">
+        <item quantity="one">%1$d %2$s</item>
+        <item quantity="other">%1$d %2$s</item>
+    </plurals>
     <string name="reward_limit" formatted="false">how many times can it be claimed?</string>
     <string name="reward_unlimited" formatted="false">as many as they like</string>
     <plurals name="reward_remaining">
@@ -252,6 +257,7 @@
     <string name="meta_dom_title" formatted="false">what my sub calls me</string>
     <string name="meta_praise" formatted="false">praise after every claim</string>
     <string name="meta_praise_hint">use %1$s for their pet name</string>
+    <string name="meta_praise_placeholder" formatted="false">good pup!</string>
     <string name="meta_species" formatted="false">their critter</string>
     <string name="meta_timezone" formatted="false">days and weeks count in</string>
     <string name="species_puppy" formatted="false">puppy</string>
@@ -386,6 +392,7 @@
     <string name="action_week_saturday" formatted="false">saturday</string>
     <string name="action_every_n_days" formatted="false">every n days</string>
     <string name="action_every_n_count" formatted="false">every how many days?</string>
+    <string name="action_anchor" formatted="false">counting from</string>
     <string name="action_goal_count" formatted="false">how many times</string>
     <string name="action_add_reminder" formatted="false">add a reminder</string>
     <string name="claim_take_photo" formatted="false">take a photo</string>

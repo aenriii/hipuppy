@@ -109,6 +109,7 @@
   "home.new_request": "find someone",
   "home.new_solo": "train myself",
   "home.requests": {"one": "{count} request waiting", "other": "{count} requests waiting"},
+  "home.notices": "notices",
   "home.role_dom": "you're their dom",
   "home.role_sub": "you're their sub",
   "home.role_solo": "just you",
@@ -221,6 +222,7 @@
   "reward.title_hint": "head pats, a movie night, picking dinner…",
   "reward.description": "details",
   "reward.cost": "cost",
+  "reward.price": {"one": "{count} {points}", "other": "{count} {points}"},
   "reward.limit": "how many times can it be claimed?",
   "reward.unlimited": "as many as they like",
   "reward.remaining": {"zero": "all claimed", "one": "{count} left", "other": "{count} left"},
@@ -256,6 +258,7 @@
   "meta.dom_title": "what my sub calls me",
   "meta.praise": "praise after every claim",
   "meta.praise_hint": "use {pet} for their pet name",
+  "meta.praise_placeholder": "good pup!",
   "meta.species": "their critter",
   "meta.timezone": "days and weeks count in",
 
@@ -401,6 +404,7 @@
   "action.week_saturday": "saturday",
   "action.every_n_days": "every n days",
   "action.every_n_count": "every how many days?",
+  "action.anchor": "counting from",
   "action.goal_count": "how many times",
   "action.add_reminder": "add a reminder",
 

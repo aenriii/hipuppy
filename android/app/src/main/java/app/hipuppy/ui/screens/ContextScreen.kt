@@ -862,7 +862,7 @@ private fun TreatsTab(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "${reward.raw.cost} ${pointsLabel(snapshot.meta)}",
+                                text = pluralStringResource(R.plurals.reward_price, reward.raw.cost.toInt(), reward.raw.cost, pointsLabel(snapshot.meta)),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = extraColors.points,
                             )

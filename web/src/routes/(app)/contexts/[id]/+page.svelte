@@ -526,7 +526,7 @@
 												: t('reward.pending', { title: domTitleLabel(snapshot.meta) })}
 										</span>
 									</div>
-									<span class="pill pill-points">{red.raw.cost} {pointsLabel(snapshot.meta)}</span>
+									<span class="pill pill-points">{t('reward.price', { count: red.raw.cost, points: pointsLabel(snapshot.meta) })}</span>
 								</div>
 								{#if red.body?.note}
 									<p class="small" style="margin: 0;">“{red.body.note}”</p>
@@ -601,7 +601,7 @@
 										{/if}
 										<div class="row-wrap" style="margin-top: 2px;">
 											<span class="pill pill-points">
-												{reward.raw.cost} {pointsLabel(snapshot.meta)}
+												{t('reward.price', { count: reward.raw.cost, points: pointsLabel(snapshot.meta) })}
 											</span>
 											{#if remaining !== null}
 												<span class="pill">

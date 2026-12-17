@@ -1,0 +1,30 @@
+[package]
+name = "hipuppy-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Client core for the hi puppy! apps: every protocol step a client takes, exposed to Kotlin and Swift through UniFFI."
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+name = "hipuppy_core"
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["cli"]
+
+[features]
+cli = ["uniffi/cli"]
+
+[dependencies]
+hipuppy-crypto.workspace = true
+uniffi = "0.29"
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+rand_core.workspace = true
+sha2.workspace = true
+opaque-ke.workspace = true

@@ -109,7 +109,7 @@ impl Config {
             moderation_key: var("HIPUPPY_MODERATION_KEY"),
             trust_proxy: var("HIPUPPY_TRUST_PROXY").is_some_and(|v| v == "1" || v == "true"),
             terms_version: var("HIPUPPY_TERMS_VERSION").map(|v| v.parse()).transpose()?.unwrap_or(1),
-            rate_limit: true,
+            rate_limit: var("HIPUPPY_RATE_LIMIT").is_none_or(|v| v != "0" && v != "false"),
         })
     }
 

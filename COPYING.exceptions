@@ -1,0 +1,27 @@
+hi puppy! — additional permissions under GNU AGPL version 3 section 7
+
+Copyright (C) 2026 Aenri Lovehart and the hi puppy! contributors
+
+1. App store exception
+
+As an additional permission under section 7 of the GNU Affero General Public
+License, version 3, you may convey the mobile applications in this repository
+(the contents of android/ and ios/, together with the libraries from crates/
+compiled into them) through an application store or distribution platform
+(including the Apple App Store and Google Play) whose terms of service impose
+restrictions on recipients' use, copying, modification or redistribution that
+would otherwise conflict with this License, provided that:
+
+  a) the Corresponding Source of the conveyed version is publicly available
+     at no charge, for example in this repository, and
+  b) the store listing or the application's "about" screen tells recipients
+     where to obtain that Corresponding Source and that it is licensed under
+     the GNU AGPL version 3 or later.
+
+You may remove this additional permission from copies or modified versions
+of the work you convey, as section 7 allows.
+
+2. Themepacks
+
+Theme data files under themes/packs/ are licensed as stated in each file's
+"license" field (the bundled Catppuccin palettes are MIT, (c) Catppuccin).

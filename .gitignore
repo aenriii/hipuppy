@@ -1,0 +1,14 @@
+/target
+/.dev
+result
+result-*
+.direnv
+**/node_modules
+**/.svelte-kit
+**/build/
+android/.gradle
+android/local.properties
+android/**/build
+android/app/src/main/jniLibs
+*.keystore
+.env

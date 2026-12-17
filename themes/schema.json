@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hipuppy.app/schema/themepack-v1.json",
+  "title": "hi puppy! Themepack (v1)",
+  "description": "Schema for hi puppy! v1 themepack files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id",
+    "name",
+    "author",
+    "license",
+    "version",
+    "dark",
+    "palette",
+    "accents",
+    "default_accent",
+    "roles"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional JSON Schema URI for editor validation."
+    },
+    "format": {
+      "type": "integer",
+      "const": 1,
+      "description": "Themepack format version. Must be 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,47}$",
+      "description": "Unique lowercase slug identifier (2–48 chars; lowercase ASCII letters, digits, and hyphens)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Human-readable theme name shown in the picker."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Author name or attribution."
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "SPDX license identifier or short license name (e.g. MIT)."
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional URL for the theme or its author."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$",
+      "description": "Semantic version (SemVer 2.0.0) of the themepack."
+    },
+    "dark": {
+      "type": "boolean",
+      "description": "True for dark themes, false for light themes."
+    },
+    "palette": {
+      "type": "object",
+      "description": "Map of palette color names to #rrggbb hex values.",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,31}$": {
+          "$ref": "#/$defs/hexColor"
+        }
+      },
+      "additionalProperties": false
+    },
+    "accents": {
+      "type": "array",
+      "description": "Ordered list of palette color names the user may pick as their accent. Each entry must exist in palette.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/paletteName"
+      }
+    },
+    "default_accent": {
+      "$ref": "#/$defs/paletteName",
+      "description": "Default accent palette color name. Must be included in accents (and palette)."
+    },
+    "roles": {
+      "type": "object",
+      "description": "Semantic UI color role mappings. Every role is required; any palette name referenced must exist in palette.",
+      "additionalProperties": false,
+      "required": [
+        "background",
+        "on_background",
+        "surface",
+        "surface_dim",
+        "surface_bright",
+        "surface_container_lowest",
+        "surface_container_low",
+        "surface_container",
+        "surface_container_high",
+        "surface_container_highest",
+        "on_surface",
+        "on_surface_variant",
+        "outline",
+        "outline_variant",
+        "inverse_surface",
+        "inverse_on_surface",
+        "inverse_primary",
+        "primary",
+        "on_primary",
+        "primary_container",
+        "on_primary_container",
+        "secondary",
+        "on_secondary",
+        "secondary_container",
+        "on_secondary_container",
+        "tertiary",
+        "on_tertiary",
+        "tertiary_container",
+        "on_tertiary_container",
+        "error",
+        "on_error",
+        "error_container",
+        "on_error_container",
+        "success",
+        "on_success",
+        "warning",
+        "on_warning",
+        "points",
+        "scrim",
+        "shadow"
+      ],
+      "properties": {
+        "background": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Default screen canvas behind scrollable content."
+        },
+        "on_background": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Primary text and icons drawn directly on background."
+        },
+        "surface": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Default surface for pages, cards, and sheets."
+        },
+        "surface_dim": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Dimmed surface tone for recessed areas or subtle contrast."
+        },
+        "surface_bright": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Brightest neutral surface tone for highlighted areas."
+        },
+        "surface_container_lowest": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Lowest-emphasis container surface (step 1 of 5)."
+        },
+        "surface_container_low": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Low-emphasis container surface (step 2 of 5)."
+        },
+        "surface_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Default container surface for cards and list groups (step 3 of 5)."
+        },
+        "surface_container_high": {
+          "$ref": "#/$defs/colorRef",
+          "description": "High-emphasis container surface for dialogs and menus (step 4 of 5)."
+        },
+        "surface_container_highest": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Highest-emphasis container surface for filled inputs and chips (step 5 of 5)."
+        },
+        "on_surface": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Primary text and icons on surfaces."
+        },
+        "on_surface_variant": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Secondary text, captions, placeholders, and muted icons on surfaces."
+        },
+        "outline": {
+          "$ref": "#/$defs/colorRef",
+          "description": "High-contrast borders for inputs, outlined buttons, and focus frames."
+        },
+        "outline_variant": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Subtle dividers, hairlines, and decorative borders."
+        },
+        "inverse_surface": {
+          "$ref": "#/$defs/colorRef",
+          "description": "High-contrast inverted surface for snackbars, toasts, and tooltips."
+        },
+        "inverse_on_surface": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on inverse_surface."
+        },
+        "inverse_primary": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Actionable accent text/buttons drawn on inverse_surface."
+        },
+        "primary": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Main brand/user accent for primary actions, active tabs, and toggles."
+        },
+        "on_primary": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on primary fills."
+        },
+        "primary_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Tinted container fill for FABs, selected pills, and soft primary highlights."
+        },
+        "on_primary_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on primary_container."
+        },
+        "secondary": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Supporting accent for secondary actions, tags, and playful highlights."
+        },
+        "on_secondary": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on secondary fills."
+        },
+        "secondary_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Tinted container fill for secondary chips, nav pills, and badges."
+        },
+        "on_secondary_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on secondary_container."
+        },
+        "tertiary": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Complementary accent for partner/buddy cues and contrastive badges."
+        },
+        "on_tertiary": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on tertiary fills."
+        },
+        "tertiary_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Tinted container fill for tertiary callouts and accents."
+        },
+        "on_tertiary_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on tertiary_container."
+        },
+        "error": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Destructive actions, validation errors, and missed/overdue states."
+        },
+        "on_error": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on error fills."
+        },
+        "error_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Soft error banner and destructive confirmation container fill."
+        },
+        "on_error_container": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on error_container."
+        },
+        "success": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Completed tasks, check-in approvals, and positive feedback."
+        },
+        "on_success": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on success fills."
+        },
+        "warning": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Gentle nudges, upcoming deadlines, and caution states."
+        },
+        "on_warning": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Text and icons drawn on warning fills."
+        },
+        "points": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Reward points, treats/stars, and streak counters."
+        },
+        "scrim": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Modal backdrop overlay color (rendered with platform opacity)."
+        },
+        "shadow": {
+          "$ref": "#/$defs/colorRef",
+          "description": "Drop-shadow tint color for elevated sheets, cards, and menus."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "6-digit sRGB hex color literal (#rrggbb)."
+    },
+    "paletteName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$",
+      "description": "Name of a color defined in palette."
+    },
+    "accentToken": {
+      "type": "string",
+      "const": "$accent",
+      "description": "Dynamic reference to the user's chosen accent color."
+    },
+    "colorStringRef": {
+      "description": "String color reference: #rrggbb literal, palette name, or \"$accent\".",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hexColor"
+        },
+        {
+          "$ref": "#/$defs/paletteName"
+        },
+        {
+          "$ref": "#/$defs/accentToken"
+        }
+      ]
+    },
+    "colorMix": {
+      "type": "object",
+      "description": "Linear sRGB mix [refA, refB, t], where t in [0, 1] is the weight of refB. References cannot be nested mixes.",
+      "required": [
+        "mix"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mix": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/colorStringRef"
+            },
+            {
+              "$ref": "#/$defs/colorStringRef"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "colorRef": {
+      "description": "A color reference: #rrggbb literal, palette name, \"$accent\", or a linear sRGB mix object.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/colorStringRef"
+        },
+        {
+          "$ref": "#/$defs/colorMix"
+        }
+      ]
+    }
+  }
+}

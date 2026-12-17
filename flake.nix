@@ -109,6 +109,11 @@
 
       nixosModules.default = import ./nix/module.nix self;
 
+      checks.x86_64-linux = {
+        server = self.packages.x86_64-linux.server;
+        vm = import ./nix/test.nix { inherit self; pkgs = pkgsFor "x86_64-linux"; };
+      };
+
       formatter = forAll (system: (pkgsFor system).nixfmt-rfc-style);
     };
 }

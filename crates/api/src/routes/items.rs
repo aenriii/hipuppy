@@ -223,8 +223,17 @@ pub fn completion_out(r: db::CompletionRow) -> CompletionOut {
 pub struct CompletionsQuery {
     #[serde(default)]
     action: Option<Uuid>,
-    #[serde(flatten)]
-    page: Page,
+    // Not `#[serde(flatten)]`: flattening breaks number parsing in query strings.
+    #[serde(default)]
+    before: Option<jiff::Timestamp>,
+    #[serde(default)]
+    limit: Option<i64>,
+}
+
+impl CompletionsQuery {
+    fn page(&self) -> Page {
+        Page { before: self.before, limit: self.limit }
+    }
 }
 
 pub async fn list_completions(
@@ -236,7 +245,7 @@ pub async fn list_completions(
     let mut c = s.conn().await?;
     load(&mut c, au.account, id, Need::Member, false).await?;
     Ok(Json(
-        db::completions(&mut c, id, q.action, q.page.before(), q.page.limit()).await?.into_iter().map(completion_out).collect(),
+        db::completions(&mut c, id, q.action, q.page().before(), q.page().limit()).await?.into_iter().map(completion_out).collect(),
     ))
 }
 

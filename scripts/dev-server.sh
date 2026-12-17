@@ -13,6 +13,7 @@ fi
 export HIPUPPY_SECRETS_DIR="$secrets"
 export DATABASE_URL="postgres://hipuppy@localhost/hipuppy?host=$root/.dev/sock"
 export HIPUPPY_LISTEN="${HIPUPPY_LISTEN:-0.0.0.0:8787}"
+export HIPUPPY_PUBLIC_URL="${HIPUPPY_PUBLIC_URL:-http://localhost:8787}"
 export HIPUPPY_BLOB_DIR="$root/.dev/blobs"
 export HIPUPPY_RATE_LIMIT=0
 export HIPUPPY_POW_DIFFICULTY="${HIPUPPY_POW_DIFFICULTY:-12}"

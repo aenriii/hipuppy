@@ -455,7 +455,7 @@ async fn the_whole_mvp() {
     assert_eq!((r["balance"].as_i64(), r["period_count"].as_i64()), (Some(4), Some(2)));
 
     // Jane opens the claim and the photo.
-    let comps = jane.get(&format!("{c}/completions?action={action_id}")).await;
+    let comps = jane.get(&format!("{c}/completions?action={action_id}&limit=10")).await;
     let latest = comps.as_array().unwrap().iter().find(|x| x["id"] == c2).unwrap();
     let opened: CompletionBody = jkey.open_json(&ctx_id, "completion", &c2, latest["sealed_body"].as_str().unwrap()).unwrap();
     let r = &opened.proof[0];

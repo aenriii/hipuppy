@@ -116,10 +116,7 @@ public final class AuthServices {
             saltInput1: salt,
             saltInput2: nil
         )
-        request.prf = ASAuthorizationPublicKeyCredentialPRFAssertionInput(
-            inputValues: prfValues,
-            perCredentialInputValues: nil
-        )
+        request.prf = .inputValues(prfValues)
 
         let authorization = try await performAuthorization(requests: [request])
         guard let assertion = authorization.credential as? ASAuthorizationPlatformPublicKeyCredentialAssertion else {

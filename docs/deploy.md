@@ -16,6 +16,9 @@ The supported deployment is the NixOS module in this flake. It's sized for **2 G
             domain = "api.hipuppy.app";
             rpId = "hipuppy.app";
             webOrigin = "https://hipuppy.app";
+            # Lets the apps use passkeys for hipuppy.app (served under /.well-known/).
+            web.appleAppIds = [ "<TEAM ID>.app.hipuppy.ios" ];
+            web.androidCertFingerprints = [ "<SHA-256 of the upload key>" "<SHA-256 of the Play app signing key>" ];
             extraOrigins = [ "android:apk-key-hash:<base64url sha256 of the signing cert>" ];
             google.clientIds = [ "…apps.googleusercontent.com" ];
             apple.clientIds = [ "app.hipuppy.ios" ];

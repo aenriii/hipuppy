@@ -240,9 +240,9 @@ impl AppState {
     async fn send_apns(&self, token: &str) -> Result<Delivery> {
         let Some(cfg) = self.config.push.apns.as_ref() else { return Ok(Delivery::Sent) };
         let host = if cfg.sandbox { "api.sandbox.push.apple.com" } else { "api.push.apple.com" };
-        // A generic, localized alert; the notification service extension
-        // syncs and may replace it with something more specific, on-device.
-        let body = serde_json::json!({"aps": {"alert": {"loc-key": "push.generic"}, "sound": "default", "mutable-content": 1}});
+        // A generic alert. iOS localizes `loc-key` from the app's string catalog,
+        // so the server never sends words, in any language.
+        let body = serde_json::json!({"aps": {"alert": {"loc-key": "push.generic"}, "sound": "default"}});
         let r = self
             .http
             .post(format!("https://{host}/3/device/{token}"))

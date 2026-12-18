@@ -156,6 +156,29 @@ in
         default = self.packages.${pkgs.stdenv.hostPlatform.system}.web.overrideAttrs { VITE_API_BASE = "https://${cfg.domain}"; };
         defaultText = lib.literalExpression "hipuppy.packages.\${system}.web, built for https://<domain>";
       };
+      appleAppIds = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        example = [ "ABCDE12345.app.hipuppy.ios" ];
+        description = ''
+          "<Team ID>.<bundle id>" of the iOS app, served in
+          /.well-known/apple-app-site-association so it can use passkeys for this domain.
+        '';
+      };
+      androidCertFingerprints = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        example = [ "AB:CD:...:EF" ];
+        description = ''
+          SHA-256 fingerprints of the Android app's signing certificates (your upload key
+          and, with Play App Signing, Google's), served in /.well-known/assetlinks.json
+          so the app can use passkeys for this domain.
+        '';
+      };
+      androidPackage = mkOption {
+        type = types.str;
+        default = "app.hipuppy";
+      };
     };
 
     memoryMax = mkOption {
@@ -346,11 +369,27 @@ in
           Permissions-Policy "camera=(self), geolocation=(), microphone=(), payment=(), usb=()"
           Cross-Origin-Opener-Policy "same-origin"
         }
-        @immutable path /_app/immutable/*
+${lib.optionalString (cfg.web.appleAppIds != [ ]) ''
+        handle /.well-known/apple-app-site-association {
+          header Content-Type application/json
+          respond `${builtins.toJSON { webcredentials.apps = cfg.web.appleAppIds; }}` 200
+        }
+''}${lib.optionalString (cfg.web.androidCertFingerprints != [ ]) ''
+        handle /.well-known/assetlinks.json {
+          header Content-Type application/json
+          respond `${builtins.toJSON [ {
+            relation = [ "delegate_permission/common.get_login_creds" ];
+            target = { namespace = "android_app"; package_name = cfg.web.androidPackage; sha256_cert_fingerprints = cfg.web.androidCertFingerprints; };
+          } ]}` 200
+        }
+''}        @immutable path /_app/immutable/*
         header @immutable Cache-Control "public, max-age=31536000, immutable"
         header /index.html Cache-Control "no-cache"
-        try_files {path} /index.html
-        file_server
+        # The well-known handles above win; everything else is the SPA.
+        handle {
+          try_files {path} /index.html
+          file_server
+        }
       '';
       };
     }) ];

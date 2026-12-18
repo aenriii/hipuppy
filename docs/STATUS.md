@@ -9,11 +9,10 @@
 - **CI** (GitHub Actions): Rust + e2e, clippy, i18n/themes, audit, Android, NixOS VM.
 
 - **Web app + admin panel** (SvelteKit + wasm): built with Gemini, reviewed; 25 vitest tests incl. live e2e. Packaged with Nix and served by the module (hash CSP, no access logs).
-- **iOS app** (SwiftUI, Liquid Glass): written with Gemini, reviewed for security; compiled only in macOS CI (`.github/workflows/ios.yml`).
+- **iOS app** (SwiftUI, Liquid Glass): written with Gemini, reviewed for security; builds and passes 27 unit tests in macOS CI (`.github/workflows/ios.yml`). Not yet run on a device or simulator by a human.
 - **Copy**: every user-facing string is in `i18n/en.json` (see docs/dev/i18n.md); the admin panel is inline English.
 
 ## In progress
-- Getting iOS to compile in CI (first run expected to need fixes: PRF APIs, Liquid Glass modifiers, Swift 6 concurrency).
 - Android CI job intermittently can't resolve the Kotlin Gradle plugin; stacktraces enabled to find out why.
 
 ## Next

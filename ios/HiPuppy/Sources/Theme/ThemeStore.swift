@@ -16,18 +16,18 @@ public struct ThemeSelection: Equatable, Sendable {
 @MainActor
 @Observable
 public final class ThemeStore {
-    public static let defaultLightPackId = "catppuccin-latte"
-    public static let defaultDarkPackId = "catppuccin-mocha"
-    public static let defaultAccent = "mauve"
+    nonisolated public static let defaultLightPackId = "catppuccin-latte"
+    nonisolated public static let defaultDarkPackId = "catppuccin-mocha"
+    nonisolated public static let defaultAccent = "mauve"
 
-    private static let bundledOrder = [
+    nonisolated private static let bundledOrder = [
         "catppuccin-latte",
         "catppuccin-frappe",
         "catppuccin-macchiato",
         "catppuccin-mocha",
     ]
-    private static let keyPackId = "hipuppy.theme.pack_id"
-    private static let keyAccent = "hipuppy.theme.accent"
+    nonisolated private static let keyPackId = "hipuppy.theme.pack_id"
+    nonisolated private static let keyAccent = "hipuppy.theme.accent"
 
     public private(set) var availablePacks: [ThemePack] = []
     public var selection: ThemeSelection

@@ -18,7 +18,7 @@ public struct CameraPickerView: UIViewControllerRepresentable {
         Coordinator(onPicked: onPicked)
     }
 
-    public func makeUIViewController(context: Context) -> UIImagePickerController {
+    public func makeUIViewController(context: UIViewControllerRepresentableContext<CameraPickerView>) -> UIImagePickerController {
         let picker = UIImagePickerController()
         picker.sourceType = .camera
         picker.cameraCaptureMode = .photo
@@ -27,7 +27,7 @@ public struct CameraPickerView: UIViewControllerRepresentable {
         return picker
     }
 
-    public func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
+    public func updateUIViewController(_ uiViewController: UIImagePickerController, context: UIViewControllerRepresentableContext<CameraPickerView>) {}
 
     public final class Coordinator: NSObject, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
         private let onPicked: (Data?) -> Void

@@ -6,7 +6,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { beforeAll, describe, it } from 'vitest';
 import { ApiClient } from '$lib/api/client';
 import type { ActionRule } from '$lib/api/types';
-import { RecoveryCode, initCoreSync } from '$lib/core';
+import { ModerationKey, RecoveryCode, initCoreSync } from '$lib/core';
 import { createSlowCryptoRunner } from '$lib/core/workerClient';
 import { AuthRepository } from '$lib/data/authRepo';
 import { ContextRepository } from '$lib/data/contextRepo';
@@ -176,4 +176,31 @@ describe.skipIf(!SEED)('demo seed', () => {
 		mkdirSync(dirname(out), { recursive: true });
 		writeFileSync(out, JSON.stringify({ password: pw, luna: { email: 'luna@demo.hipuppy.test', totp: lunaTotp }, biscuit: { email: 'biscuit@demo.hipuppy.test', totp: biscuitTotp }, context: ctx.id }, null, 2));
 	}, 120_000);
+});
+
+/**
+ * Admin-panel demo: step 1 (HIPUPPY_SEED_MODKEY=1) writes ../.dev/moderation.json;
+ * restart the server with HIPUPPY_MODERATION_KEY set to its public key, then
+ * step 2 (HIPUPPY_SEED_REPORT=1) files a report as biscuit, with evidence.
+ */
+describe.skipIf(process.env.HIPUPPY_SEED_MODKEY !== '1' && process.env.HIPUPPY_SEED_REPORT !== '1')('demo moderation', () => {
+	const here = dirname(fileURLToPath(import.meta.url));
+	const devDir = resolve(here, '../../../../.dev');
+	beforeAll(() => {
+		initCoreSync(readFileSync(resolve(here, '../core/generated/hipuppy_wasm_bg.wasm')));
+	});
+
+	it.skipIf(process.env.HIPUPPY_SEED_MODKEY !== '1')('generates a moderation key', () => {
+		const k = ModerationKey.generate();
+		writeFileSync(resolve(devDir, 'moderation.json'), JSON.stringify({ seed: k.seed(), public: k.publicKey() }, null, 2));
+		k.free();
+	});
+
+	it.skipIf(process.env.HIPUPPY_SEED_REPORT !== '1')('files a report as biscuit', async () => {
+		const acc = JSON.parse(readFileSync(resolve(devDir, 'demo-accounts.json'), 'utf8'));
+		const s = makeClientStack();
+		await s.auth.loginWithPassword(acc.biscuit.email, acc.password, computeTotp(acc.biscuit.totp));
+		const snap = await s.context.loadContext(acc.context);
+		await s.context.submitReport(snap, 'harassment', true, 'just testing the report flow for screenshots, luna is lovely');
+	}, 60_000);
 });

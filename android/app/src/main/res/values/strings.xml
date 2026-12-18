@@ -345,6 +345,15 @@
     <string name="settings_bio" formatted="false">about me</string>
     <string name="settings_security" formatted="false">sign-in and security</string>
     <string name="settings_passkeys" formatted="false">passkeys</string>
+    <string name="settings_linked_accounts" formatted="false">linked accounts</string>
+    <string name="settings_linked_empty" formatted="false">nothing linked yet. link one to sign in with it too.</string>
+    <string name="settings_link_google" formatted="false">link google</string>
+    <string name="settings_link_discord" formatted="false">link discord</string>
+    <string name="settings_unlink" formatted="false">unlink</string>
+    <string name="settings_linked_done" formatted="false">linked!</string>
+    <string name="provider_google" formatted="false">google</string>
+    <string name="provider_apple" formatted="false">apple</string>
+    <string name="provider_discord" formatted="false">discord</string>
     <string name="settings_add_passkey" formatted="false">add a passkey</string>
     <string name="settings_change_password" formatted="false">change password</string>
     <string name="settings_sessions" formatted="false">devices</string>
@@ -389,6 +398,7 @@
     <string name="error_context_exists" formatted="false">you two already have that</string>
     <string name="error_request_exists" formatted="false">you already asked them that</string>
     <string name="error_last_login_method" formatted="false">that\'s your only way to sign in, so it has to stay</string>
+    <string name="error_already_linked" formatted="false">that account is already linked to someone</string>
     <string name="error_unlock" formatted="false">couldn\'t unlock that. is the code right?</string>
     <string name="error_signature" formatted="false">something doesn\'t add up. for safety, we stopped here.</string>
     <string name="error_generic" formatted="false">that didn\'t work</string>

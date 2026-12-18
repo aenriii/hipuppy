@@ -1,6 +1,7 @@
 package app.hipuppy.data
 
 import app.hipuppy.api.ApiClient
+import app.hipuppy.api.OAuthLinkRequest
 import app.hipuppy.api.HiPuppyJson
 import app.hipuppy.api.MeOut
 import app.hipuppy.api.PasskeyOut
@@ -93,6 +94,18 @@ class SettingsRepository(
 
     suspend fun removePasskey(id: String) {
         api.deletePasskey(id)
+    }
+
+    suspend fun linkGoogle(idToken: String) {
+        api.linkOauth(OAuthLinkRequest(provider = "google", idToken = idToken))
+    }
+
+    suspend fun linkDiscord(code: String, codeVerifier: String, redirectUri: String) {
+        api.linkOauth(OAuthLinkRequest(provider = "discord", code = code, codeVerifier = codeVerifier, redirectUri = redirectUri))
+    }
+
+    suspend fun unlinkOauth(provider: String) {
+        api.unlinkOauth(provider)
     }
 
     suspend fun changePassword(newPassword: String, signOutOthers: Boolean) {

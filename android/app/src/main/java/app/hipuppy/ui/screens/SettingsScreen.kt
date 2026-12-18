@@ -1,5 +1,6 @@
 package app.hipuppy.ui.screens
 
+import app.hipuppy.data.DiscordOAuthManager
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -107,6 +108,7 @@ fun SettingsScreen(
     isSignedInUnlocked: Boolean,
     settingsRepository: SettingsRepository,
     authRepository: AuthRepository,
+    discordOAuth: DiscordOAuthManager,
     onNavigateBack: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -192,6 +194,20 @@ fun SettingsScreen(
     }
 
     LaunchedEffect(isSignedInUnlocked) { reloadAccount() }
+
+    // Discord comes back through the app's redirect URI; here it links instead of signing in.
+    LaunchedEffect(discordOAuth, isSignedInUnlocked) {
+        if (!isSignedInUnlocked) return@LaunchedEffect
+        discordOAuth.callbacks.collect { cb ->
+            errorMessage = null
+            runCatching { settingsRepository.linkDiscord(cb.code, cb.codeVerifier, cb.redirectUri) }
+                .onSuccess {
+                    statusMessage = context.getString(R.string.settings_linked_done)
+                    reloadAccount()
+                }
+                .onFailure { t -> errorMessage = context.getString(ErrorMapper.stringResForThrowable(t)) }
+        }
+    }
 
     // Change Password Dialog
     if (showChangePassword) {
@@ -624,6 +640,61 @@ fun SettingsScreen(
                             Spacer(Modifier.size(8.dp))
                             Text(stringResource(R.string.settings_add_passkey))
                         }
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                        // Linked accounts (Google / Apple / Discord)
+                        Text(stringResource(R.string.settings_linked_accounts), style = MaterialTheme.typography.titleMedium)
+                        val linked = data?.me?.login?.oauth.orEmpty()
+                        if (linked.isEmpty()) {
+                            Text(
+                                stringResource(R.string.settings_linked_empty),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        linked.forEach { provider ->
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(providerLabel(provider), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                TextButton(onClick = {
+                                    scope.launch {
+                                        errorMessage = null
+                                        runCatching { settingsRepository.unlinkOauth(provider) }
+                                            .onSuccess { reloadAccount() }
+                                            .onFailure { t -> errorMessage = context.getString(ErrorMapper.stringResForThrowable(t)) }
+                                    }
+                                }) { Text(stringResource(R.string.settings_unlink)) }
+                            }
+                        }
+                        if (BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank() && "google" !in linked) {
+                            OutlinedButton(
+                                onClick = {
+                                    scope.launch {
+                                        errorMessage = null
+                                        runCatching {
+                                            val token = CredentialHelper.getGoogleIdToken(context, BuildConfig.GOOGLE_WEB_CLIENT_ID)
+                                            settingsRepository.linkGoogle(token)
+                                        }.onSuccess {
+                                            statusMessage = context.getString(R.string.settings_linked_done)
+                                            reloadAccount()
+                                        }.onFailure { t -> errorMessage = context.getString(ErrorMapper.stringResForThrowable(t)) }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) { Text(stringResource(R.string.settings_link_google)) }
+                        }
+                        if (BuildConfig.DISCORD_CLIENT_ID.isNotBlank() && "discord" !in linked) {
+                            OutlinedButton(
+                                onClick = { discordOAuth.launch(context, BuildConfig.DISCORD_CLIENT_ID) },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) { Text(stringResource(R.string.settings_link_discord)) }
+                        }
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
                         if (data?.me?.login?.password == true) {
                             OutlinedButton(
@@ -1112,4 +1183,12 @@ private fun AccentSwatchChip(
             )
         }
     }
+}
+
+@Composable
+private fun providerLabel(provider: String): String = when (provider) {
+    "google" -> stringResource(R.string.provider_google)
+    "apple" -> stringResource(R.string.provider_apple)
+    "discord" -> stringResource(R.string.provider_discord)
+    else -> provider
 }

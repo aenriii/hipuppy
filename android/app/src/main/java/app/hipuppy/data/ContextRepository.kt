@@ -104,7 +104,7 @@ class ContextRepository(
     suspend fun loadContext(contextId: String): ContextSnapshot = coroutineScope {
         val ctxDeferred = async { api.getContext(contextId) }
         val actionsDeferred = async { api.listActions(contextId) }
-        val completionsDeferred = async { api.listCompletions(contextId) }
+        val completionsDeferred = async { api.listCompletions(contextId, limit = 100) }
         val rewardsDeferred = async { api.listRewards(contextId) }
         val redemptionsDeferred = async { api.listRedemptions(contextId, limit = 100) }
         val ledgerDeferred = async { api.listLedger(contextId, limit = 100) }

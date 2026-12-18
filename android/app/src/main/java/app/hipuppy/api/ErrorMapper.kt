@@ -43,6 +43,7 @@ object ErrorMapper {
         "context_exists" -> R.string.error_context_exists
         "request_exists" -> R.string.error_request_exists
         "last_login_method" -> R.string.error_last_login_method
+        "already_linked" -> R.string.error_already_linked
         "unlock" -> R.string.error_unlock
         "signature" -> R.string.error_signature
         else -> R.string.error_generic

@@ -135,6 +135,7 @@ class ScreenshotTest {
                             isSignedInUnlocked = true,
                             settingsRepository = s.settings,
                             authRepository = s.auth,
+                            discordOAuth = DiscordOAuthManager(),
                             onNavigateBack = {},
                         )
                     }

@@ -1,4 +1,4 @@
-# Status (2026-12-17, night)
+# Status (2026-12-18)
 
 ## Done
 - **Backend** (Rust/axum/Postgres): OPAQUE+TOTP, passkeys+PoW, Google/Apple/Discord, recovery codes; contexts, actions/periods, rewards, ledger, blobs, GDPR export/delete, worker; admin API behind id.loveh.art OIDC; content-free push (UnifiedPush/FCM/APNs); CORS for the web origin. The e2e test does a plaintext-canary breach scan.
@@ -18,8 +18,9 @@
 ## Next
 - iOS: waiting on Apple Developer enrollment; then follow docs/dev/ios-release.md (Team ID, secrets, first TestFlight build). Icon, AASA serving and the TestFlight workflow are ready. No Notification Service Extension needed: pushes use `loc-key`, so iOS localizes them on-device.
 - Android: release keystore + Play App Signing, then put both SHA-256 fingerprints in `web.androidCertFingerprints` (passkeys on Android need assetlinks.json too).
-- Android: restore `limit` paging on /completions (server fixed); OAuth link/unlink buttons in settings; device smoke test (passkeys/PRF, camera).
-- Fill in the privacy policy placeholders; terms of service.
+- Android: device smoke test (passkeys/PRF, camera, Google/Discord linking). Paging and the linked-accounts section in settings are done but only tested on the JVM.
+- Web and iOS: no linked-accounts section in settings yet (Android has one).
+- Legal: drafts in docs/legal (privacy, terms); fill in the blanks listed in docs/legal/TODO.md, then host them at /terms and /privacy and link from the apps.
 - Store prep: Play closed testing (personal accounts need 12 testers for 14 days), TestFlight.
 
 ## Notes

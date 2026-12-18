@@ -93,6 +93,7 @@ fun HiPuppyNavHost(
                         isSignedInUnlocked = false,
                         settingsRepository = container.settingsRepository,
                         authRepository = container.authRepository,
+                        discordOAuth = container.discordOAuth,
                         onNavigateBack = { navController.navigateUp() },
                     )
                 }
@@ -153,6 +154,7 @@ fun HiPuppyNavHost(
                         isSignedInUnlocked = true,
                         settingsRepository = container.settingsRepository,
                         authRepository = container.authRepository,
+                        discordOAuth = container.discordOAuth,
                         onNavigateBack = { navController.navigateUp() },
                     )
                 }

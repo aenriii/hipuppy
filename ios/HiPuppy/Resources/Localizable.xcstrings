@@ -3576,6 +3576,105 @@
         }
       }
     },
+    "settings.linked_accounts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linked accounts"
+          }
+        }
+      }
+    },
+    "settings.linked_empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nothing linked yet. link one to sign in with it too."
+          }
+        }
+      }
+    },
+    "settings.link_google": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "link google"
+          }
+        }
+      }
+    },
+    "settings.link_discord": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "link discord"
+          }
+        }
+      }
+    },
+    "settings.unlink": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlink"
+          }
+        }
+      }
+    },
+    "settings.linked_done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linked!"
+          }
+        }
+      }
+    },
+    "provider.google": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "google"
+          }
+        }
+      }
+    },
+    "provider.apple": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "apple"
+          }
+        }
+      }
+    },
+    "provider.discord": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "discord"
+          }
+        }
+      }
+    },
     "settings.add_passkey": {
       "extractionState": "manual",
       "localizations": {
@@ -4056,6 +4155,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "that's your only way to sign in, so it has to stay"
+          }
+        }
+      }
+    },
+    "error.already_linked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "that account is already linked to someone"
           }
         }
       }

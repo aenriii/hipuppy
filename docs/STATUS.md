@@ -21,7 +21,7 @@
 - Android: device smoke test (passkeys/PRF, camera, Google/Discord linking). Paging and the linked-accounts section in settings are done but only tested on the JVM.
 - Web and iOS: no linked-accounts section in settings yet (Android has one).
 - Legal: drafts in docs/legal (privacy, terms); fill in the blanks listed in docs/legal/TODO.md, then host them at /terms and /privacy and link from the apps.
-- Store prep: Play closed testing (personal accounts need 12 testers for 14 days), TestFlight.
+- Store prep: see docs/store.md (listings, data safety / privacy labels, export compliance, review notes). Start the Play closed test early: personal accounts need 12 testers for 14 days.
 
 ## Notes
 - `cargo audit` still reports `rsa` (Marvin) via openidconnect (admin login only, no fix upstream) and unmaintained `chrono`/`basic-toml`.

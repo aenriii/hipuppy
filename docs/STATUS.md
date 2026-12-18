@@ -1,4 +1,4 @@
-# Status (2026-12-17, evening)
+# Status (2026-12-17, night)
 
 ## Done
 - **Backend** (Rust/axum/Postgres): OPAQUE+TOTP, passkeys+PoW, Google/Apple/Discord, recovery codes; contexts, actions/periods, rewards, ledger, blobs, GDPR export/delete, worker; admin API behind id.loveh.art OIDC; content-free push (UnifiedPush/FCM/APNs); CORS for the web origin. The e2e test does a plaintext-canary breach scan.
@@ -8,12 +8,16 @@
 - **Docs**: README, API (incl. admin), entities, crypto, threat model, setup, deploy, privacy policy draft.
 - **CI** (GitHub Actions): Rust + e2e, clippy, i18n/themes, audit, Android, NixOS VM.
 
+- **Web app + admin panel** (SvelteKit + wasm): built with Gemini, reviewed; 25 vitest tests incl. live e2e. Packaged with Nix and served by the module (hash CSP, no access logs).
+- **iOS app** (SwiftUI, Liquid Glass): written with Gemini, reviewed for security; compiled only in macOS CI (`.github/workflows/ios.yml`).
+- **Copy**: every user-facing string is in `i18n/en.json` (see docs/dev/i18n.md); the admin panel is inline English.
+
 ## In progress
-- Web app + admin panel (SvelteKit + wasm), delegated to Gemini; needs review before commit.
+- Getting iOS to compile in CI (first run expected to need fixes: PRF APIs, Liquid Glass modifiers, Swift 6 concurrency).
+- Android CI job intermittently can't resolve the Kotlin Gradle plugin; stacktraces enabled to find out why.
 
 ## Next
-- Nix package for the web build; serve it from the module (Caddy, CSP with 'wasm-unsafe-eval').
-- iOS SwiftUI app (Liquid Glass, iOS 26); compile in macOS CI.
+- iOS: Notification Service Extension, app icon, real Team ID/associated domains (AASA file on hipuppy.app for passkeys).
 - Android: restore `limit` paging on /completions (server fixed); OAuth link/unlink buttons in settings; device smoke test (passkeys/PRF, camera).
 - Fill in the privacy policy placeholders; terms of service.
 - Store prep: Play closed testing (personal accounts need 12 testers for 14 days), TestFlight.

@@ -1036,6 +1036,17 @@
         }
       }
     },
+    "home.notices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "notices"
+          }
+        }
+      }
+    },
     "home.role_dom": {
       "extractionState": "manual",
       "localizations": {
@@ -2251,6 +2262,29 @@
         }
       }
     },
+    "reward.price": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "reward.limit": {
       "extractionState": "manual",
       "localizations": {
@@ -2617,6 +2651,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "use %1$@ for their pet name"
+          }
+        }
+      }
+    },
+    "meta.praise_placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "good pup!"
           }
         }
       }
@@ -4091,6 +4136,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "every how many days?"
+          }
+        }
+      }
+    },
+    "action.anchor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "counting from"
           }
         }
       }

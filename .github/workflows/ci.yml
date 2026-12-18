@@ -37,7 +37,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Build and unit test
         # The live integration test skips itself without a dev server.
-        run: nix develop .#android -c bash -c 'cd android && ./gradlew --no-daemon testDebugUnitTest assembleDebug'
+        run: nix develop .#android -c bash -c 'cd android && ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug'
 
   web:
     runs-on: ubuntu-latest
@@ -47,7 +47,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Type-check, test and build
         # The live integration test skips itself without a dev server.
-        run: nix develop .#web -c bash -c 'cd web && pnpm install --frozen-lockfile && pnpm run check && pnpm test && pnpm build'
+        run: nix develop .#web -c bash -c 'cd web && pnpm install --frozen-lockfile && pnpm run ensure-core && pnpm run check && pnpm test && pnpm build'
       - name: Reproducible Nix build
         run: nix build .#web -L
 

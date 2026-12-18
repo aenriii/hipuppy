@@ -18,3 +18,9 @@ web/node_modules/
 web/.svelte-kit/
 web/build/
 web/src/lib/core/generated/
+
+# ios
+ios/Frameworks/
+ios/*.xcodeproj/
+ios/build/
+ios/DerivedData/

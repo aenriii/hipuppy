@@ -1,0 +1,76 @@
+name: HiPuppy
+options:
+  bundleIdPrefix: app.hipuppy
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  HiPuppy:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: HiPuppy/Sources
+      - path: HiPuppy/Generated/hipuppy_core.swift
+      - path: HiPuppy/Resources
+      - path: ../themes/packs
+        buildPhase: resources
+        type: folder
+    dependencies:
+      - framework: Frameworks/HipuppyCoreFFI.xcframework
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.hipuppy.ios
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: HiPuppy/HiPuppy.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+      configs:
+        Debug:
+          INFOPLIST_FILE: HiPuppy/Info-Debug.plist
+        Release:
+          INFOPLIST_FILE: HiPuppy/Info-Release.plist
+
+  HiPuppyTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: HiPuppyTests
+    dependencies:
+      - target: HiPuppy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.hipuppy.ios.tests
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  HiPuppy:
+    build:
+      targets:
+        HiPuppy: all
+        HiPuppyTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - HiPuppyTests
+    archive:
+      config: Release

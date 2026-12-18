@@ -1,0 +1,58 @@
+name: ios
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - "crates/**"
+      - "i18n/**"
+      - "themes/**"
+      - "scripts/build-ios-core.sh"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - "crates/**"
+      - "i18n/**"
+      - "themes/**"
+      - "scripts/build-ios-core.sh"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    # Fall back to macos-15 (with Xcode 26 selected) if macos-26 runners aren't yet available on your plan.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust iOS targets
+        run: |
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build Rust core XCFramework and Swift bindings
+        run: ./scripts/build-ios-core.sh
+
+      - name: Install XcodeGen and generate project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Build and run unit tests
+        run: |
+          cd ios
+          xcodebuild \
+            -project HiPuppy.xcodeproj \
+            -scheme HiPuppy \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            build test \
+            CODE_SIGNING_ALLOWED=NO

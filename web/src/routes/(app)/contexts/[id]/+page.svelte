@@ -479,7 +479,7 @@
 									</div>
 								</div>
 							{:else if action.raw.current.count > 0}
-								<span class="small muted">count: {action.raw.current.count}</span>
+								<span class="small muted">{t('action.done_times', { count: action.raw.current.count })}</span>
 							{/if}
 
 							<div class="row-between">
@@ -829,7 +829,7 @@
 				<div class="row-between card-elevated" style="padding: 10px 12px;">
 					<div class="stack-sm" style="gap: 2px;">
 						<strong class="small mono">{row.period_key}</strong>
-						<span class="small muted">count: {row.count}</span>
+						<span class="small muted">{t('action.done_times', { count: row.count })}</span>
 					</div>
 					<div class="row">
 						<span

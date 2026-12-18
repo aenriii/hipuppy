@@ -98,7 +98,17 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
         unitTests.all {
+            // Screenshots of real screens against a seeded dev server: see docs/dev/screenshots.md
+            providers.gradleProperty("hipuppy.screenshots").orNull?.let { out ->
+                it.systemProperty("hipuppy.screenshots", out)
+                it.systemProperty("roborazzi.test.record", "true")
+                it.systemProperty(
+                    "hipuppy.demo.accounts",
+                    rootProject.layout.projectDirectory.file("../.dev/demo-accounts.json").asFile.absolutePath,
+                )
+            }
             it.systemProperty(
                 "hipuppy.themes.packs.dir",
                 rootProject.layout.projectDirectory.dir("../themes/packs").asFile.absolutePath,
@@ -180,4 +190,10 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.jna)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

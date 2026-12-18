@@ -189,6 +189,11 @@
     <string name="action_active" formatted="false">active</string>
     <string name="action_delete_confirm" formatted="false">delete this task and its history?</string>
     <string name="action_progress">%1$d of %2$d</string>
+    <plurals name="action_done_times">
+        <item quantity="one">done once</item>
+        <item quantity="other">done %1$d times</item>
+    </plurals>
+    <string name="action_done_times_zero">not yet this time</string>
     <plurals name="action_streak">
         <item quantity="one">%1$d in a row</item>
         <item quantity="other">%1$d in a row</item>

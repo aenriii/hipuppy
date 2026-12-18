@@ -187,6 +187,11 @@
   "action.active": "active",
   "action.delete_confirm": "delete this task and its history?",
   "action.progress": "{done} of {goal}",
+  "action.done_times": {
+    "one": "done once",
+    "other": "done {count} times",
+    "zero": "not yet this time"
+  },
   "action.streak": {
     "one": "{count} in a row",
     "other": "{count} in a row"

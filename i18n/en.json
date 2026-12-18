@@ -194,6 +194,7 @@
   "action.active": "active",
   "action.delete_confirm": "delete this task and its history?",
   "action.progress": "{done} of {goal}",
+  "action.done_times": {"zero": "not yet this time", "one": "done once", "other": "done {count} times"},
   "action.streak": {"one": "{count} in a row", "other": "{count} in a row"},
   "action.cap_reached": "that's all for this period",
   "action.example": "shower three times a week: +2 each time, −3 if you miss",

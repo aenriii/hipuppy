@@ -30,6 +30,8 @@ The supported deployment is the NixOS module in this flake. It's sized for **2 G
               subjects = [ "<your sub at id.loveh.art>" ];
             };
             moderationKey = "<base64url X25519 public key>";
+            # TestFlight and App Store builds use production APNs (sandbox = false).
+            push.apns = { keyFile = "/run/agenix/apns.p8"; keyId = "…"; teamId = "<TEAM ID>"; topic = "app.hipuppy.ios"; };
             backup = { enable = true; ageRecipient = "age1…"; };
           };
           networking.firewall.allowedTCPPorts = [ 80 443 ];

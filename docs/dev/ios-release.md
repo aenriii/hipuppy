@@ -10,7 +10,7 @@ Builds are signed in CI by `.github/workflows/ios-release.yml`, using an App Sto
    - Push Notifications
    - Sign in with Apple
    Automatic signing can also create this on the first CI run, but doing it by hand lets you check the capabilities.
-3. **APNs key** (for the server). Keys → +, enable Apple Push Notifications service, download `AuthKey_<id>.p8` once. Give the server the key ID, Team ID and file (see `push` in docs/deploy.md), with topic `app.hipuppy.ios`.
+3. **APNs key** (for the server). Keys → +, enable Apple Push Notifications service, download `AuthKey_<id>.p8` once. Give the server the key ID, Team ID and file as `services.hipuppy.push.apns` (example in docs/deploy.md), with topic `app.hipuppy.ios`. The same key works for every app on the team.
 4. **App record.** App Store Connect → Apps → +, iOS, bundle ID `app.hipuppy.ios`, SKU anything (for example `hipuppy`). The name must be unique on the store.
 5. **API key for CI.** App Store Connect → Users and Access → Integrations → App Store Connect API → Team Keys → +, role **Admin**. Cloud signing needs Admin to create the distribution certificate; App Manager can't. Download the `.p8` once.
 6. **GitHub secrets** (repo → Settings → Secrets and variables → Actions):

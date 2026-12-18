@@ -1372,6 +1372,7 @@ public struct ProfilePayload: Codable, Equatable, Sendable {
 public struct ContextMetaPayload: Codable, Equatable, Sendable {
     public var v: Int
     public var pointsName: String?
+    public var pointsNameOne: String?
     public var pointsGlyph: String?
     public var petName: String?
     public var domTitle: String?
@@ -1383,6 +1384,7 @@ public struct ContextMetaPayload: Codable, Equatable, Sendable {
     enum CodingKeys: String, CodingKey {
         case v
         case pointsName = "points_name"
+        case pointsNameOne = "points_name_one"
         case pointsGlyph = "points_glyph"
         case petName = "pet_name"
         case domTitle = "dom_title"
@@ -1395,6 +1397,7 @@ public struct ContextMetaPayload: Codable, Equatable, Sendable {
     public init(
         v: Int = 1,
         pointsName: String? = nil,
+        pointsNameOne: String? = nil,
         pointsGlyph: String? = nil,
         petName: String? = nil,
         domTitle: String? = nil,
@@ -1405,6 +1408,7 @@ public struct ContextMetaPayload: Codable, Equatable, Sendable {
     ) {
         self.v = v
         self.pointsName = pointsName
+        self.pointsNameOne = pointsNameOne
         self.pointsGlyph = pointsGlyph
         self.petName = petName
         self.domTitle = domTitle
@@ -1418,6 +1422,7 @@ public struct ContextMetaPayload: Codable, Equatable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         v = try c.decodeIfPresent(Int.self, forKey: .v) ?? 1
         pointsName = try c.decodeIfPresent(String.self, forKey: .pointsName)
+        pointsNameOne = try c.decodeIfPresent(String.self, forKey: .pointsNameOne)
         pointsGlyph = try c.decodeIfPresent(String.self, forKey: .pointsGlyph)
         petName = try c.decodeIfPresent(String.self, forKey: .petName)
         domTitle = try c.decodeIfPresent(String.self, forKey: .domTitle)

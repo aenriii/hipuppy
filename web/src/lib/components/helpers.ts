@@ -22,9 +22,15 @@ export const ACTION_ICON_NAMES: IconName[] = [
 	'check'
 ];
 
-export function pointsLabel(meta: ContextMetaPayload | undefined): string {
+/** What points are called; pass `count` to get the singular form for ±1. */
+export function pointsLabel(meta: ContextMetaPayload | undefined, count?: number): string {
 	const name = meta?.points_name?.trim();
-	return name && name.length > 0 ? name : t('context.points_default');
+	if (count !== undefined && Math.abs(count) === 1) {
+		const one = meta?.points_name_one?.trim();
+		if (one) return one;
+		return name ? name : t('context.points_default_one');
+	}
+	return name ? name : t('context.points_default');
 }
 
 export function domTitleLabel(meta: ContextMetaPayload | undefined): string {
@@ -38,7 +44,7 @@ export function petNameLabel(meta: ContextMetaPayload | undefined): string {
 }
 
 export function formatBalance(balance: number, meta: ContextMetaPayload | undefined): string {
-	const points = pointsLabel(meta);
+	const points = pointsLabel(meta, balance);
 	const glyph = meta?.points_glyph?.trim();
 	const core = t('context.balance', { count: balance, points });
 	return glyph ? `${glyph} ${core}` : core;

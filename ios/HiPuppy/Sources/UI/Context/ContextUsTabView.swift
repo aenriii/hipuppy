@@ -14,6 +14,7 @@ public struct ContextUsTabView: View {
 
     // Meta editor state
     @State private var pointsName: String = ""
+    @State private var pointsNameOne: String = ""
     @State private var pointsGlyph: String = ""
     @State private var petName: String = ""
     @State private var domTitle: String = ""
@@ -129,6 +130,7 @@ public struct ContextUsTabView: View {
 
     private func syncFieldsFromSnapshot() {
         pointsName = snapshot.meta.pointsName ?? ""
+        pointsNameOne = snapshot.meta.pointsNameOne ?? ""
         pointsGlyph = snapshot.meta.pointsGlyph ?? ""
         petName = snapshot.meta.petName ?? ""
         domTitle = snapshot.meta.domTitle ?? ""
@@ -374,6 +376,7 @@ public struct ContextUsTabView: View {
                 .foregroundStyle(colors.onSurface)
 
             labeledField(L10n.text("meta.points_name"), placeholder: L10n.text("context.points_default"), text: $pointsName)
+            labeledField(L10n.text("meta.points_name_one"), placeholder: L10n.text("context.points_default_one"), text: $pointsNameOne)
             labeledField(L10n.text("meta.points_glyph"), placeholder: "🦴", text: $pointsGlyph)
                 .onChange(of: pointsGlyph) { _, val in
                     if val.count > 4 { pointsGlyph = String(val.prefix(4)) }
@@ -410,6 +413,7 @@ public struct ContextUsTabView: View {
 
             Button(L10n.text("common.save")) {
                 let pName = pointsName.trimmingCharacters(in: .whitespacesAndNewlines)
+                let pNameOne = pointsNameOne.trimmingCharacters(in: .whitespacesAndNewlines)
                 let pGlyph = pointsGlyph.trimmingCharacters(in: .whitespacesAndNewlines)
                 let pPet = petName.trimmingCharacters(in: .whitespacesAndNewlines)
                 let pDom = domTitle.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -426,6 +430,7 @@ public struct ContextUsTabView: View {
                             var copy = cur
                             copy.v = 1
                             copy.pointsName = pName.isEmpty ? nil : pName
+                            copy.pointsNameOne = pNameOne.isEmpty ? nil : pNameOne
                             copy.pointsGlyph = pGlyph.isEmpty ? nil : pGlyph
                             copy.petName = pPet.isEmpty ? nil : pPet
                             copy.domTitle = pDom.isEmpty ? nil : pDom

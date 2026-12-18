@@ -47,6 +47,7 @@
 
 	// Meta form state
 	let pointsName = $state('');
+	let pointsNameOne = $state('');
 	let pointsGlyph = $state('');
 	let petName = $state('');
 	let domTitle = $state('');
@@ -86,6 +87,7 @@
 	$effect(() => {
 		const m = snapshot.meta;
 		pointsName = m.points_name ?? '';
+		pointsNameOne = m.points_name_one ?? '';
 		pointsGlyph = m.points_glyph ?? '';
 		petName = m.pet_name ?? '';
 		domTitle = m.dom_title ?? '';
@@ -125,6 +127,7 @@
 				...cur,
 				v: 1,
 				points_name: pointsName.trim() || null,
+				points_name_one: pointsNameOne.trim() || null,
 				points_glyph: pointsGlyph.trim() || null,
 				pet_name: petName.trim() || null,
 				dom_title: domTitle.trim() || null,
@@ -467,6 +470,10 @@
 				<div class="field" style="flex: 2;">
 					<label for="meta-pts">{t('meta.points_name')}</label>
 					<input id="meta-pts" class="input" type="text" placeholder={t('context.points_default')} bind:value={pointsName} />
+				</div>
+				<div class="field" style="flex: 2;">
+					<label for="meta-pts-one">{t('meta.points_name_one')}</label>
+					<input id="meta-pts-one" class="input" type="text" placeholder={t('context.points_default_one')} bind:value={pointsNameOne} />
 				</div>
 				<div class="field" style="flex: 1;">
 					<label for="meta-glyph">{t('meta.points_glyph')}</label>

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.TaskAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -170,7 +171,8 @@ fun ContextScreen(
             onSubmit = { note, photo ->
                 contextRepository.claimAction(ctx, target.raw.id, note, photo)
                 claimTarget = null
-                praisePoints = target.raw.rule.perCompletion
+                // Logging a slip under a limit isn't a praise moment.
+                if (target.raw.rule.goal !is Goal.AtMost) praisePoints = target.raw.rule.perCompletion
                 reload()
             },
         )
@@ -245,7 +247,7 @@ fun ContextScreen(
                     stringResource(
                         R.string.reward_claim_confirm,
                         reward.raw.cost.toInt(),
-                        pointsLabel(snap.meta),
+                        pointsLabel(snap.meta, reward.raw.cost.toLong()),
                         reward.body.title,
                     ),
                 )
@@ -656,7 +658,19 @@ private fun ActionCard(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (goalTarget != null) {
+                val goal = rule.goal
+                val done = action.raw.current.count.toInt()
+                if (goal is Goal.AtMost) {
+                    Text(
+                        text = when {
+                            done == 0 -> stringResource(R.string.action_limit_clean)
+                            goal.count == 0 -> pluralStringResource(R.plurals.action_limit_slips, done, done)
+                            else -> stringResource(R.string.action_limit_used, done, goal.count)
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else if (goalTarget != null) {
                     Text(
                         text = stringResource(R.string.action_progress, action.raw.current.count.toInt(), goalTarget),
                         style = MaterialTheme.typography.labelLarge,
@@ -700,6 +714,14 @@ private fun ActionCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            } else if (canMark && rule.goal is Goal.AtMost) {
+                FilledTonalButton(
+                    onClick = onClaim,
+                    shape = MaterialTheme.shapes.large,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.action_claim_slip))
+                }
             } else if (canMark) {
                 Button(
                     onClick = onClaim,
@@ -862,7 +884,7 @@ private fun TreatsTab(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = pluralStringResource(R.plurals.reward_price, reward.raw.cost.toInt(), reward.raw.cost, pointsLabel(snapshot.meta)),
+                                text = pluralStringResource(R.plurals.reward_price, reward.raw.cost.toInt(), reward.raw.cost, pointsLabel(snapshot.meta, reward.raw.cost.toLong())),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = extraColors.points,
                             )

@@ -79,6 +79,7 @@ fun ContextUsTab(
 
     // Meta editor state
     var pointsName by remember(snapshot.meta) { mutableStateOf(snapshot.meta.pointsName.orEmpty()) }
+    var pointsNameOne by remember(snapshot.meta) { mutableStateOf(snapshot.meta.pointsNameOne.orEmpty()) }
     var pointsGlyph by remember(snapshot.meta) { mutableStateOf(snapshot.meta.pointsGlyph.orEmpty()) }
     var petName by remember(snapshot.meta) { mutableStateOf(snapshot.meta.petName.orEmpty()) }
     var domTitle by remember(snapshot.meta) { mutableStateOf(snapshot.meta.domTitle.orEmpty()) }
@@ -521,6 +522,14 @@ fun ContextUsTab(
                         modifier = Modifier.fillMaxWidth(),
                     )
                     OutlinedTextField(
+                        value = pointsNameOne,
+                        onValueChange = { pointsNameOne = it },
+                        label = { Text(stringResource(R.string.meta_points_name_one)) },
+                        placeholder = { Text(stringResource(R.string.context_points_default_one)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    OutlinedTextField(
                         value = pointsGlyph,
                         onValueChange = { pointsGlyph = it.take(4) },
                         label = { Text(stringResource(R.string.meta_points_glyph)) },
@@ -599,6 +608,7 @@ fun ContextUsTab(
                                         cur.copy(
                                             v = 1,
                                             pointsName = pointsName.trim().takeIf { it.isNotEmpty() },
+                                            pointsNameOne = pointsNameOne.trim().takeIf { it.isNotEmpty() },
                                             pointsGlyph = pointsGlyph.trim().takeIf { it.isNotEmpty() },
                                             petName = petName.trim().takeIf { it.isNotEmpty() },
                                             domTitle = domTitle.trim().takeIf { it.isNotEmpty() },

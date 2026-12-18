@@ -112,8 +112,7 @@ fun speciesLabel(species: Species): String = when (species.kind) {
 
 @Composable
 fun formatBalance(balance: Long, meta: ContextMetaPayload): String {
-    val pointsName = meta.pointsName?.takeIf { it.isNotBlank() }
-        ?: stringResource(R.string.context_points_default)
+    val pointsName = pointsLabel(meta, balance)
     val glyph = meta.pointsGlyph?.takeIf { it.isNotBlank() }
     val core = if (balance == 0L) {
         stringResource(R.string.context_balance_zero, balance.toInt(), pointsName)
@@ -123,9 +122,17 @@ fun formatBalance(balance: Long, meta: ContextMetaPayload): String {
     return if (glyph != null) "$glyph $core" else core
 }
 
+/** What points are called; pass [count] to get the singular form for ±1. */
 @Composable
-fun pointsLabel(meta: ContextMetaPayload): String =
-    meta.pointsName?.takeIf { it.isNotBlank() } ?: stringResource(R.string.context_points_default)
+fun pointsLabel(meta: ContextMetaPayload, count: Long? = null): String {
+    val name = meta.pointsName?.takeIf { it.isNotBlank() }
+    if (count != null && (count == 1L || count == -1L)) {
+        return meta.pointsNameOne?.takeIf { it.isNotBlank() }
+            ?: name
+            ?: stringResource(R.string.context_points_default_one)
+    }
+    return name ?: stringResource(R.string.context_points_default)
+}
 
 @Composable
 fun domTitleLabel(meta: ContextMetaPayload): String =

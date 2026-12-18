@@ -24,11 +24,16 @@ public enum DisplayHelpers {
         }
     }
 
-    public static func pointsLabel(_ meta: ContextMetaPayload) -> String {
-        if let name = meta.pointsName, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return name
+    /// What points are called; pass `count` to get the singular form for ±1.
+    public static func pointsLabel(_ meta: ContextMetaPayload, count: Int64? = nil) -> String {
+        func clean(_ s: String?) -> String? {
+            guard let t = s?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
+            return t
         }
-        return L10n.text("context.points_default")
+        if let count, abs(count) == 1 {
+            return clean(meta.pointsNameOne) ?? clean(meta.pointsName) ?? L10n.text("context.points_default_one")
+        }
+        return clean(meta.pointsName) ?? L10n.text("context.points_default")
     }
 
     public static func domTitleLabel(_ meta: ContextMetaPayload) -> String {
@@ -46,7 +51,7 @@ public enum DisplayHelpers {
     }
 
     public static func formatBalance(_ balance: Int64, meta: ContextMetaPayload) -> String {
-        let pts = pointsLabel(meta)
+        let pts = pointsLabel(meta, count: balance)
         let core = L10n.contextBalance(count: balance, points: pts)
         if let glyph = meta.pointsGlyph, !glyph.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return "\(glyph) \(core)"

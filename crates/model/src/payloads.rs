@@ -51,6 +51,9 @@ pub struct ContextMeta {
     /// What points are called here. Defaults to "puppy points" in the UI.
     #[serde(default)]
     pub points_name: Option<String>,
+    /// Singular form ("bone" for "bones"); falls back to `points_name`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub points_name_one: Option<String>,
     /// Emoji or short glyph shown next to points ("🦴").
     #[serde(default)]
     pub points_glyph: Option<String>,

@@ -121,7 +121,7 @@ public struct TreatsTabView: View {
             }
 
             HStack(spacing: 12) {
-                Text(L10n.formatPlural("reward.price", reward.raw.cost, DisplayHelpers.pointsLabel(snapshot.meta) as NSString))
+                Text(L10n.formatPlural("reward.price", reward.raw.cost, DisplayHelpers.pointsLabel(snapshot.meta, count: Int64(reward.raw.cost)) as NSString))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(colors.points)
 

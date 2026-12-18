@@ -411,6 +411,7 @@ export interface ProfilePayload {
 export interface ContextMetaPayload {
 	v: number;
 	points_name?: string | null;
+	points_name_one?: string | null;
 	points_glyph?: string | null;
 	pet_name?: string | null;
 	dom_title?: string | null;

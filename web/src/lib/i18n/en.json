@@ -131,6 +131,7 @@
     "zero": "no {points} yet"
   },
   "context.points_default": "puppy points",
+  "context.points_default_one": "puppy point",
   "context.today": "today",
   "context.this_week": "this week",
   "context.this_month": "this month",
@@ -187,6 +188,13 @@
   "action.active": "active",
   "action.delete_confirm": "delete this task and its history?",
   "action.progress": "{done} of {goal}",
+  "action.limit_clean": "all clear so far",
+  "action.limit_used": "{done} of {goal} used",
+  "action.limit_slips": {
+    "one": "slipped once",
+    "other": "slipped {count} times"
+  },
+  "action.claim_slip": "i slipped up",
   "action.done_times": {
     "one": "done once",
     "other": "done {count} times",
@@ -255,6 +263,7 @@
   "points.note": "say why",
   "meta.title": "how we play",
   "meta.points_name": "what points are called",
+  "meta.points_name_one": "and just one",
   "meta.points_glyph": "points emoji",
   "meta.pet_name": "what i call my sub",
   "meta.dom_title": "what my sub calls me",

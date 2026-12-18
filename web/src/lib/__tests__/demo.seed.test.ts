@@ -139,6 +139,7 @@ describe.skipIf(!SEED)('demo seed', () => {
 			...m,
 			v: 1,
 			points_name: 'bones',
+			points_name_one: 'bone',
 			pet_name: 'biscuit',
 			dom_title: 'miss',
 			praise: 'such a good pup!',
@@ -166,7 +167,7 @@ describe.skipIf(!SEED)('demo seed', () => {
 
 		// biscuit's own solo context
 		const solo = await sub.home.createSolo(tz);
-		await sub.context.updateMeta(solo.id, (m) => ({ ...m, v: 1, points_name: 'stars' }));
+		await sub.context.updateMeta(solo.id, (m) => ({ ...m, v: 1, points_name: 'stars', points_name_one: 'star' }));
 		const stretch = await sub.context.createAction(solo, rule({ per_completion: 1, marker: 'either' }), { v: 1, title: 'stretch for five minutes', description: '', icon: 'yoga', reminders: [] });
 		await sub.context.createAction(solo, rule({ period: { kind: 'weekly', week_start: 'monday' }, goal: { kind: 'at_least', count: 2 }, per_completion: 3, marker: 'either' }), { v: 1, title: 'go for a walk', description: '', icon: 'walk', reminders: [] });
 		await sub.context.claimAction(solo, stretch.raw.id, null, null);

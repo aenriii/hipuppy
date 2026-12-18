@@ -161,11 +161,10 @@
 	async function submitClaim(note: string | null, photoBytes: Uint8Array | null) {
 		if (!ctx || !claimingAction || !snapshot) return;
 		const delta = claimingAction.raw.rule.per_completion;
+		const isSlip = claimingAction.raw.rule.goal.kind === 'at_most';
 		await app.context.claimAction(ctx, claimingAction.raw.id, note, photoBytes);
-		praiseMoment = {
-			message: formatPraise(snapshot.meta),
-			delta
-		};
+		// Logging a slip under a limit isn't a praise moment.
+		praiseMoment = isSlip ? null : { message: formatPraise(snapshot.meta), delta };
 		await load();
 	}
 
@@ -437,7 +436,7 @@
 											{#if rule.per_completion !== 0}
 												<span class="pill pill-points">
 													{rule.per_completion > 0 ? `+${rule.per_completion}` : rule.per_completion}
-													{pointsLabel(snapshot.meta)}
+													{pointsLabel(snapshot.meta, rule.per_completion)}
 												</span>
 											{/if}
 											{#if action.raw.streak > 0}
@@ -467,7 +466,17 @@
 								{/if}
 							</div>
 
-							{#if goalNum !== null && goalNum > 0}
+							{#if action.raw.rule.goal.kind === 'at_most'}
+								{@const limit = action.raw.rule.goal.count}
+								{@const done = action.raw.current.count}
+								<span class="small muted">
+									{done === 0
+										? t('action.limit_clean')
+										: limit === 0
+											? t('action.limit_slips', { count: done })
+											: t('action.limit_used', { done, goal: limit })}
+								</span>
+							{:else if goalNum !== null && goalNum > 0}
 								{@const pct = Math.min(100, Math.round((action.raw.current.count / goalNum) * 100))}
 								<div class="stack-sm" style="gap: 4px;">
 									<div class="row-between small muted">
@@ -493,6 +502,10 @@
 
 								{#if !action.raw.current.can_complete}
 									<span class="small muted">{t('action.cap_reached')}</span>
+								{:else if canClaim(action) && action.raw.rule.goal.kind === 'at_most'}
+									<button type="button" class="btn btn-tonal btn-sm" onclick={() => (claimingAction = action)}>
+										<span>{t('action.claim_slip')}</span>
+									</button>
 								{:else if canClaim(action)}
 									<button
 										type="button"
@@ -526,7 +539,7 @@
 												: t('reward.pending', { title: domTitleLabel(snapshot.meta) })}
 										</span>
 									</div>
-									<span class="pill pill-points">{t('reward.price', { count: red.raw.cost, points: pointsLabel(snapshot.meta) })}</span>
+									<span class="pill pill-points">{t('reward.price', { count: red.raw.cost, points: pointsLabel(snapshot.meta, red.raw.cost) })}</span>
 								</div>
 								{#if red.body?.note}
 									<p class="small" style="margin: 0;">“{red.body.note}”</p>
@@ -601,7 +614,7 @@
 										{/if}
 										<div class="row-wrap" style="margin-top: 2px;">
 											<span class="pill pill-points">
-												{t('reward.price', { count: reward.raw.cost, points: pointsLabel(snapshot.meta) })}
+												{t('reward.price', { count: reward.raw.cost, points: pointsLabel(snapshot.meta, reward.raw.cost) })}
 											</span>
 											{#if remaining !== null}
 												<span class="pill">
@@ -793,14 +806,14 @@
 				<strong style="font-size: 1.2rem;">
 					{t('claim.points_gained', {
 						count: praiseMoment.delta,
-						points: pointsLabel(snapshot.meta)
+						points: pointsLabel(snapshot.meta, praiseMoment.delta)
 					})}
 				</strong>
 			{:else if praiseMoment.delta < 0}
 				<strong style="font-size: 1.2rem;">
 					{t('claim.points_lost', {
 						count: Math.abs(praiseMoment.delta),
-						points: pointsLabel(snapshot.meta)
+						points: pointsLabel(snapshot.meta, praiseMoment.delta)
 					})}
 				</strong>
 			{/if}
@@ -864,7 +877,7 @@
 			<p class="small" style="margin: 0;">
 				{t('reward.claim_confirm', {
 					count: redeemingReward.raw.cost,
-					points: pointsLabel(snapshot.meta),
+					points: pointsLabel(snapshot.meta, redeemingReward.raw.cost),
 					title: redeemingReward.body.title
 				})}
 			</p>

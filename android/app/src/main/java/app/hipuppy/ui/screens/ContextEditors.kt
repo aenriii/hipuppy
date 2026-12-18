@@ -332,7 +332,7 @@ fun PraiseMomentDialog(
     } else {
         stringResource(R.string.claim_praise_default, pet)
     }
-    val ptsName = pointsLabel(meta)
+    val ptsName = pointsLabel(meta, pointsDelta.toLong())
     val deltaText = if (pointsDelta >= 0) {
         stringResource(R.string.claim_points_gained, pointsDelta, ptsName)
     } else {

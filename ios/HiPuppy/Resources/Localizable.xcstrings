@@ -1406,6 +1406,17 @@
         }
       }
     },
+    "context.points_default_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "puppy point"
+          }
+        }
+      }
+    },
     "context.today": {
       "extractionState": "manual",
       "localizations": {
@@ -1971,6 +1982,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "action.limit_clean": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "all clear so far"
+          }
+        }
+      }
+    },
+    "action.limit_used": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld used"
+          }
+        }
+      }
+    },
+    "action.limit_slips": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "slipped once"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "slipped %1$lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "action.claim_slip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "i slipped up"
           }
         }
       }
@@ -2625,6 +2692,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "what points are called"
+          }
+        }
+      }
+    },
+    "meta.points_name_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "and just one"
           }
         }
       }

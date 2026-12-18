@@ -755,6 +755,7 @@ data class ProfilePayload(
 data class ContextMetaPayload(
     val v: Int = 1,
     @SerialName("points_name") val pointsName: String? = null,
+    @SerialName("points_name_one") val pointsNameOne: String? = null,
     @SerialName("points_glyph") val pointsGlyph: String? = null,
     @SerialName("pet_name") val petName: String? = null,
     @SerialName("dom_title") val domTitle: String? = null,

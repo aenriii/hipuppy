@@ -144,6 +144,7 @@
 
   "context.balance": {"zero": "no {points} yet", "one": "{count} {points}", "other": "{count} {points}"},
   "context.points_default": "puppy points",
+  "context.points_default_one": "puppy point",
   "context.today": "today",
   "context.this_week": "this week",
   "context.this_month": "this month",
@@ -194,6 +195,10 @@
   "action.active": "active",
   "action.delete_confirm": "delete this task and its history?",
   "action.progress": "{done} of {goal}",
+  "action.limit_clean": "all clear so far",
+  "action.limit_used": "{done} of {goal} used",
+  "action.limit_slips": {"one": "slipped once", "other": "slipped {count} times"},
+  "action.claim_slip": "i slipped up",
   "action.done_times": {"zero": "not yet this time", "one": "done once", "other": "done {count} times"},
   "action.streak": {"one": "{count} in a row", "other": "{count} in a row"},
   "action.cap_reached": "that's all for this period",
@@ -254,6 +259,7 @@
 
   "meta.title": "how we play",
   "meta.points_name": "what points are called",
+  "meta.points_name_one": "and just one",
   "meta.points_glyph": "points emoji",
   "meta.pet_name": "what i call my sub",
   "meta.dom_title": "what my sub calls me",

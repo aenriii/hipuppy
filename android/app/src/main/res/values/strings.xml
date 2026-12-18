@@ -133,6 +133,7 @@
     </plurals>
     <string name="context_balance_zero">no %2$s yet</string>
     <string name="context_points_default" formatted="false">puppy points</string>
+    <string name="context_points_default_one" formatted="false">puppy point</string>
     <string name="context_today" formatted="false">today</string>
     <string name="context_this_week" formatted="false">this week</string>
     <string name="context_this_month" formatted="false">this month</string>
@@ -189,6 +190,13 @@
     <string name="action_active" formatted="false">active</string>
     <string name="action_delete_confirm" formatted="false">delete this task and its history?</string>
     <string name="action_progress">%1$d of %2$d</string>
+    <string name="action_limit_clean" formatted="false">all clear so far</string>
+    <string name="action_limit_used">%1$d of %2$d used</string>
+    <plurals name="action_limit_slips">
+        <item quantity="one">slipped once</item>
+        <item quantity="other">slipped %1$d times</item>
+    </plurals>
+    <string name="action_claim_slip" formatted="false">i slipped up</string>
     <plurals name="action_done_times">
         <item quantity="one">done once</item>
         <item quantity="other">done %1$d times</item>
@@ -257,6 +265,7 @@
     <string name="points_note" formatted="false">say why</string>
     <string name="meta_title" formatted="false">how we play</string>
     <string name="meta_points_name" formatted="false">what points are called</string>
+    <string name="meta_points_name_one" formatted="false">and just one</string>
     <string name="meta_points_glyph" formatted="false">points emoji</string>
     <string name="meta_pet_name" formatted="false">what i call my sub</string>
     <string name="meta_dom_title" formatted="false">what my sub calls me</string>

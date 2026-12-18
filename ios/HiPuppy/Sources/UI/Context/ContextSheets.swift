@@ -197,7 +197,7 @@ public struct PraiseMomentSheet: View {
         } else {
             L10n.claimPraiseDefault(pet: pet)
         }
-        let ptsName = DisplayHelpers.pointsLabel(meta)
+        let ptsName = DisplayHelpers.pointsLabel(meta, count: Int64(pointsDelta))
         let deltaText = pointsDelta >= 0
             ? L10n.claimPointsGained(count: pointsDelta, points: ptsName)
             : L10n.claimPointsLost(count: abs(pointsDelta), points: ptsName)

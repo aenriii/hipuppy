@@ -109,6 +109,12 @@ private struct ActionCardView: View {
         }
     }
 
+    private func limitText(done: Int64, limit: Int) -> String {
+        if done == 0 { return L10n.text("action.limit_clean") }
+        if limit == 0 { return L10n.formatPlural("action.limit_slips", done) }
+        return L10n.format("action.limit_used", done, Int64(limit))
+    }
+
     private var goalTarget: Int? {
         switch action.raw.rule.goal {
         case .atLeast(let n), .atMost(let n): n
@@ -165,7 +171,11 @@ private struct ActionCardView: View {
             }
 
             HStack(spacing: 12) {
-                if let goalTarget {
+                if case .atMost(let limit) = rule.goal {
+                    Text(limitText(done: action.raw.current.count, limit: limit))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(colors.onSurfaceVariant)
+                } else if let goalTarget {
                     Text(L10n.actionProgress(done: action.raw.current.count, goal: goalTarget))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(colors.onSurfaceVariant)
@@ -186,6 +196,14 @@ private struct ActionCardView: View {
                 Text(L10n.text("action.cap_reached"))
                     .font(.subheadline)
                     .foregroundStyle(colors.onSurfaceVariant)
+            } else if canMark, case .atMost = rule.goal {
+                Button(action: onClaim) {
+                    Text(L10n.text("action.claim_slip"))
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.glass)
             } else if canMark {
                 Button(action: onClaim) {
                     Label(L10n.text("claim.title"), systemImage: "checkmark.circle.fill")

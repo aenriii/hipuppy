@@ -213,7 +213,8 @@ public struct ContextView: View {
                         photoJpegData: photoData
                     )
                     claimTarget = nil
-                    praisePoints = target.raw.rule.perCompletion
+                    // Logging a slip under a limit isn't a praise moment.
+                    if case .atMost = target.raw.rule.goal {} else { praisePoints = target.raw.rule.perCompletion }
                     await reload()
                 }
             }
@@ -368,7 +369,7 @@ public struct ContextView: View {
             if let reward = redeemTarget, let snap = snapshot {
                 Text(L10n.rewardClaimConfirm(
                     count: reward.raw.cost,
-                    points: DisplayHelpers.pointsLabel(snap.meta),
+                    points: DisplayHelpers.pointsLabel(snap.meta, count: Int64(reward.raw.cost)),
                     title: reward.body.title
                 ))
             }
